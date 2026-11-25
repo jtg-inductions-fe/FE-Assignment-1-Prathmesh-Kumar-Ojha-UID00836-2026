@@ -451,7 +451,7 @@
                             aria-expanded="false"
                         >
                             <img
-                                src="public/assets/images/footer/arrow-down.svg"
+                                src="/assets/images/footer/arrow-down.svg"
                                 alt="Open company"
                                 aria-hidden="true"
                             />
@@ -479,7 +479,7 @@
                             aria-expanded="false"
                         >
                             <img
-                                src="public/assets/images/footer/arrow-down.svg"
+                                src="/assets/images/footer/arrow-down.svg"
                                 alt="Open contact"
                                 aria-hidden="true"
                             />
@@ -509,7 +509,7 @@
                             aria-label="Toggle meet us info"
                         >
                             <img
-                                src="public/assets/images/footer/arrow-down.svg"
+                                src="/assets/images/footer/arrow-down.svg"
                                 alt="Open meet"
                                 aria-hidden="true"
                             />
@@ -537,8 +537,19 @@
             </div>
         </footer>
 
-        <dialog id="special-deals" class="deals-modal" role="dialog">
-            I am a modal
+        <dialog id="special-deals" class="deals" role="dialog">
+            <div class="deals__header">
+                <div class="deals__header-top">
+                    <div class="deals__header-icon">
+                        <img src="/assets/icons/gift.svg" alt="Gift icon" />
+                    </div>
+                    <div class="deals__header-title">SPECIAL DEALS</div>
+                </div>
+                <div class="deals__heading">Spin & Win!</div>
+                <div class="deals__desc">
+                    Tap the center of the wheel to spin
+                </div>
+            </div>
         </dialog>
 
         <script type="module" src="./src/script/index.js"></script>
