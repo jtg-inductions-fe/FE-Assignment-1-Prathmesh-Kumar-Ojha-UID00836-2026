@@ -1,12 +1,20 @@
 @use '../abstracts' as *;
 
+%flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .deals {
     display: flex;
     position: fixed;
     top: auto;
     bottom: 0;
-    row-gap: spacing(4);
+    row-gap: spacing(4.5);
     flex-direction: column;
+    justify-content: flex-end;
+    z-index: 100;
     margin-inline: auto;
     border: none;
     border-radius: rem(24) rem(24) 0 0;
@@ -31,38 +39,33 @@
         background-color: rgba(0, 0, 0, 0.6);
     }
 
-    &__close {
+    &__close-form {
         position: absolute;
-        top: spacing(4);
-        right: spacing(4);
+        top: spacing(5);
+        right: spacing(4.5);
+    }
+
+    &__close {
         border: none;
         background: none;
         width: rem(16);
         height: rem(16);
+        font-size: rem(16);
+        line-height: 1;
 
         &:disabled {
             cursor: not-allowed;
         }
-
-        .fa-xmark {
-            width: rem(16);
-            height: rem(16);
-            font-size: rem(16);
-        }
     }
 
     &__header {
-        display: flex;
+        @extend %flex-center;
         row-gap: spacing(2.5);
         flex-direction: column;
-        justify-content: center;
-        align-items: center;
 
         &-top {
-            display: flex;
+            @extend %flex-center;
             column-gap: spacing(1.25);
-            justify-content: center;
-            align-items: center;
         }
 
         &-icon {
@@ -96,11 +99,11 @@
         display: flex;
         position: relative;
         flex-direction: column;
-        justify-content: center;
         align-items: center;
-        margin-top: spacing(1);
 
         &-pointer {
+            position: relative;
+            top: spacing(1);
             z-index: 2;
             clip-path: polygon(0 0, 100% 0, 50% 100%);
             background-color: $primitive-dark-gray;
@@ -111,14 +114,13 @@
         &-spinner {
             display: grid;
             position: relative;
-            bottom: spacing(1);
+            bottom: 0;
             grid-template-rows: repeat(2, 1fr);
             grid-template-columns: repeat(2, 1fr);
             align-items: center;
             justify-items: center;
-            gap: spacing(1);
             border-radius: 50%;
-            padding: spacing(1.25);
+            padding: spacing(0.5);
             width: rem(228);
             height: rem(228);
 
@@ -129,7 +131,7 @@
             &--loading {
                 display: none;
                 position: absolute;
-                bottom: spacing(1);
+                bottom: 0;
                 justify-content: center;
                 align-items: center;
                 z-index: 1;
@@ -151,9 +153,8 @@
         }
 
         &-prize {
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            @extend %flex-center;
+            border: rem(2) solid white;
             width: 100%;
             height: 100%;
             color: $color-surface-default;
@@ -161,46 +162,56 @@
             font-size: rem(11);
             text-align: center;
 
+            $wheel-prizes: (
+                'red': (
+                    top-left,
+                    $primitive-radical-red,
+                    -45deg,
+                    null,
+                ),
+                'violet': (
+                    top-right,
+                    $primitive-blue-violet,
+                    45deg,
+                    null,
+                ),
+                'blue': (
+                    bottom-left,
+                    $primitive-iris-blue,
+                    -135deg,
+                    null,
+                ),
+                'yellow': (
+                    bottom-right,
+                    $primitive-moon-yellow,
+                    135deg,
+                    $primitive-black,
+                ),
+            );
+
             span {
                 padding-top: spacing(3.5);
                 width: rem(92);
                 line-height: 1.3;
             }
 
-            &--red {
-                border-top-left-radius: rem(250);
-                background: $primitive-radical-red;
+            @each $name, $config in $wheel-prizes {
+                $corner: nth($config, 1);
+                $bg: nth($config, 2);
+                $angle: nth($config, 3);
+                $text-color: nth($config, 4);
 
-                span {
-                    transform: rotate(-45deg);
-                }
-            }
+                &--#{$name} {
+                    border-#{$corner}-radius: rem(250);
+                    background: $bg;
 
-            &--violet {
-                border-top-right-radius: rem(250);
-                background: $primitive-blue-violet;
+                    @if $text-color {
+                        color: $text-color;
+                    }
 
-                span {
-                    transform: rotate(45deg);
-                }
-            }
-
-            &--blue {
-                border-bottom-left-radius: rem(250);
-                background: $primitive-iris-blue;
-
-                span {
-                    transform: rotate(-135deg);
-                }
-            }
-
-            &--yellow {
-                border-bottom-right-radius: rem(250);
-                background: $primitive-moon-yellow;
-                color: $primitive-black;
-
-                span {
-                    transform: rotate(135deg);
+                    span {
+                        transform: rotate($angle);
+                    }
                 }
             }
         }
@@ -224,9 +235,7 @@
             }
 
             &-text {
-                display: flex;
-                justify-content: center;
-                align-items: center;
+                @extend %flex-center;
                 border-radius: 50%;
                 background: $color-surface-default;
                 padding: spacing(0.5);
@@ -241,9 +250,8 @@
 
     &__win {
         display: none;
-        row-gap: spacing(2.5);
+        row-gap: spacing(2);
         flex-direction: column;
-        margin-top: spacing(0.5);
 
         &--visible {
             display: flex;
@@ -252,15 +260,14 @@
         &-message {
             font-weight: 700;
             font-size: rem(12);
+            letter-spacing: 5%;
             text-align: center;
-            word-spacing: spacing(0.5);
         }
 
         &-prize {
             display: flex;
-            column-gap: spacing(3);
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             border: rem(1) solid
                 rgba($color: $primitive-radical-red, $alpha: 0.2);
             border-radius: rem(16);
@@ -298,7 +305,7 @@
             font-weight: 700;
             font-size: rem(13);
             line-height: 1.25;
-            letter-spacing: -0.25px;
+            letter-spacing: 2%;
         }
 
         &-duration {
@@ -308,7 +315,7 @@
 
         &-coupon {
             display: flex;
-            column-gap: spacing(3);
+            column-gap: spacing(3.5);
             flex-shrink: 0;
             align-items: center;
         }
@@ -316,7 +323,7 @@
         &-code {
             flex-shrink: 0;
             border: rem(1) solid $primitive-black;
-            border-radius: rem(4);
+            border-radius: rem(6);
             padding: spacing(0.75, 2);
             font-weight: 700;
             font-size: rem(12);
@@ -329,23 +336,20 @@
             display: grid;
             align-items: center;
             justify-items: center;
-            transform: rotate(90deg);
-            margin: spacing(1.5);
+            margin: spacing(1.25) spacing(1.25) 0 0;
             border: none;
             background: none;
-            width: rem(16);
-            height: rem(16);
             color: $primitive-radical-red;
+            font-size: rem(16);
+            line-height: 1;
 
             &:disabled {
                 cursor: not-allowed;
                 color: rgba($primitive-black, 0.35);
             }
 
-            .fa-clone,
-            .fa-check {
-                width: rem(16);
-                height: rem(16);
+            .fa-clone {
+                transform: rotate(90deg);
             }
 
             .fa-check {
@@ -353,7 +357,6 @@
             }
 
             &--copied {
-                transform: none;
                 color: #16a34a;
 
                 .fa-clone {
@@ -403,11 +406,8 @@
     }
 
     &__button {
-        display: flex;
-        column-gap: spacing(3);
-        justify-content: center;
-        align-items: center;
-        margin-top: spacing(1);
+        @extend %flex-center;
+        column-gap: spacing(2);
         border: rem(1) solid $color-border-subtle;
         border-radius: rem(32);
         background-color: $color-surface-default;
@@ -420,9 +420,7 @@
         }
 
         &-indicator {
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            @extend %flex-center;
             border-radius: 50%;
             background-color: $color-primary-btn;
             width: rem(18);
