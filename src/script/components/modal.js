@@ -4,7 +4,13 @@ const DEALS_STORAGE_KEY = 'travlog_special_deals';
 const AVAILED_STORAGE_KEY = 'travlog_availed_deals';
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
+/**
+ * Manages the special deals spin-wheel modal, availed coupon persistence, and unlocked deals view.
+ */
 export class Modal {
+    /**
+     * Caches modal DOM references and initializes spin/storage state.
+     */
     constructor() {
         this.openLink = document.querySelector('.navbar__link--deals');
         this.modal = document.querySelector('.deals');
@@ -42,6 +48,10 @@ export class Modal {
         this.currentRotation = Number(this.wheel?.dataset.rotation) || 0;
     }
 
+    /**
+     * Returns cached deals from localStorage.
+     * @returns {Array<Object>}
+     */
     getCachedDeals = () => {
         try {
             const raw = localStorage.getItem(DEALS_STORAGE_KEY);
@@ -52,6 +62,10 @@ export class Modal {
         }
     };
 
+    /**
+     * Toggles the loading state on the wheel container.
+     * @param {boolean} isLoading
+     */
     setLoading = (isLoading) => {
         this.wheelContainer?.classList.toggle(
             'deals__wheel--loading',
@@ -59,6 +73,10 @@ export class Modal {
         );
     };
 
+    /**
+     * Fetches deals from the remote API and updates the local cache.
+     * @returns {Promise<Array<Object>>}
+     */
     fetchDealsFromApi = () => {
         return fetch(this.dealsUrl)
             .then((response) => {
@@ -84,6 +102,12 @@ export class Modal {
             .catch(() => this.deals);
     };
 
+    /**
+     * Picks up to `count` random deals using Fisher-Yates shuffle.
+     * @param {Array<Object>} deals
+     * @param {number} [count=4]
+     * @returns {Array<Object>}
+     */
     pickRandomDeals = (deals, count = 4) => {
         const shuffled = [...deals];
         for (let i = shuffled.length - 1; i > 0; i--) {
@@ -93,6 +117,10 @@ export class Modal {
         return shuffled.slice(0, count);
     }; // Fisher-Yates Shuffle algorithm
 
+    /**
+     * Returns all availed deals from localStorage.
+     * @returns {Array<Object>}
+     */
     getAvailedDeals = () => {
         try {
             const raw = localStorage.getItem(AVAILED_STORAGE_KEY);
@@ -103,6 +131,10 @@ export class Modal {
         }
     };
 
+    /**
+     * Returns non-expired availed deals.
+     * @returns {Array<Object>}
+     */
     getActiveAvailed = () => {
         const now = Date.now();
         return this.getAvailedDeals().filter(
@@ -110,6 +142,9 @@ export class Modal {
         );
     };
 
+    /**
+     * Updates the unlocked deals badge with the unique active deal count.
+     */
     updateUnlockedCount = () => {
         if (!this.unlockedIndicator) return;
         const uniqueActive = new Set(
@@ -118,6 +153,11 @@ export class Modal {
         this.unlockedIndicator.textContent = String(uniqueActive.size);
     };
 
+    /**
+     * Records a won deal with its expiration timestamp in localStorage.
+     * @param {Object} deal
+     * @returns {number|null}
+     */
     availDeal = (deal) => {
         if (!deal) return null;
 
@@ -141,6 +181,11 @@ export class Modal {
         return expiresAt;
     };
 
+    /**
+     * Formats the remaining validity duration for display.
+     * @param {number|null} expiresAt
+     * @returns {string}
+     */
     formatRemainingDuration = (expiresAt) => {
         if (expiresAt == null) return 'No expiration';
 
@@ -151,6 +196,9 @@ export class Modal {
         return `Expires in ${remainingDays}d`;
     };
 
+    /**
+     * Populates the wheel slices with random non-availed deals or "No offers".
+     */
     renderWheelPrizes = () => {
         this.updateUnlockedCount();
         if (this.deals.length === 0 || this.prizeElements.length === 0) return;
@@ -182,6 +230,9 @@ export class Modal {
         });
     };
 
+    /**
+     * Hides the win banner and clears its auto-hide timer.
+     */
     hideWinDetails = () => {
         clearTimeout(this.winTimeout);
         this.winTimeout = null;
@@ -189,6 +240,11 @@ export class Modal {
         this.winSection?.classList.remove('deals__win--visible');
     };
 
+    /**
+     * Displays the winning deal details and auto-hides them after 5 seconds.
+     * @param {Object} deal
+     * @param {number|null} expiresAt
+     */
     updateWinDetails = (deal, expiresAt) => {
         if (!deal) return;
 
@@ -211,6 +267,10 @@ export class Modal {
         }, 5000);
     };
 
+    /**
+     * Loads deals from memory, localStorage cache, or the remote API.
+     * @returns {Promise<Array<Object>>}
+     */
     loadDeals = () => {
         if (this.deals.length > 0) {
             this.renderWheelPrizes();
@@ -237,12 +297,20 @@ export class Modal {
             });
     };
 
+    /**
+     * Closes the modal when clicking the close button outside a spin.
+     * @param {MouseEvent} event
+     */
     handleClose = (event) => {
         const closeButton = event.target.closest('.deals__close');
         if (!closeButton || this.spinAnimation) return;
         this.modal.close();
     };
 
+    /**
+     * Returns the prize slice element currently under the pointer.
+     * @returns {HTMLElement|null}
+     */
     getWinner = () => {
         if (!this.pointer) return null;
 
@@ -265,6 +333,10 @@ export class Modal {
         return null;
     };
 
+    /**
+     * Spins the wheel and awards the landed prize on completion.
+     * @param {MouseEvent} event
+     */
     handleSpin = (event) => {
         const spinButton = event.target.closest('.deals__wheel-center');
         if (!spinButton || this.spinAnimation) return;
@@ -328,6 +400,11 @@ export class Modal {
         );
     };
 
+    /**
+     * Clones the coupon card template and populates it for an availed deal.
+     * @param {Object} deal
+     * @returns {HTMLElement}
+     */
     createCouponCard = (deal) => {
         const isExpired =
             deal.expiresAt != null && deal.expiresAt <= Date.now();
@@ -351,6 +428,9 @@ export class Modal {
         return card;
     };
 
+    /**
+     * Renders all availed deals into the unlocked list.
+     */
     renderUnlockedDeals = () => {
         if (!this.unlockedList) return;
 
@@ -371,6 +451,10 @@ export class Modal {
         this.unlockedList.append(...cards);
     };
 
+    /**
+     * Switches between the Spin & Win and Unlocked Deals views.
+     * @param {boolean} isUnlocked
+     */
     setUnlockedView = (isUnlocked) => {
         this.isUnlockedView = isUnlocked;
         this.modal?.classList.toggle('deals--unlocked', isUnlocked);
@@ -401,6 +485,10 @@ export class Modal {
         }
     };
 
+    /**
+     * Toggles the unlocked deals view when the footer button is clicked.
+     * @param {MouseEvent} event
+     */
     handleToggleView = (event) => {
         const button = event.target.closest('.deals__button');
         if (!button || this.spinAnimation) return;
@@ -408,6 +496,9 @@ export class Modal {
         this.setUnlockedView(!this.isUnlockedView);
     };
 
+    /**
+     * Restores the active copy button back to its default icon.
+     */
     resetCopyIndicator = () => {
         clearTimeout(this.copyTimeout);
         this.copyTimeout = null;
@@ -421,6 +512,10 @@ export class Modal {
         this.activeCopyButton = null;
     };
 
+    /**
+     * Copies the promo code to clipboard and shows temporary checkmark feedback.
+     * @param {MouseEvent} event
+     */
     handleCopy = (event) => {
         const copyButton = event.target.closest('.deals__win-copy');
         if (!copyButton || copyButton.disabled) return;
@@ -448,12 +543,19 @@ export class Modal {
             .catch(() => {});
     };
 
+    /**
+     * Prevents closing the dialog via Escape while spinning.
+     * @param {Event} event
+     */
     handleCancel = (event) => {
         if (this.spinAnimation) {
             event.preventDefault();
         }
     };
 
+    /**
+     * Resets wheel rotation, timers, and UI state when the modal closes.
+     */
     resetModal = () => {
         if (this.isUnlockedView) {
             this.setUnlockedView(false);
@@ -473,6 +575,9 @@ export class Modal {
         this.closeButton.classList.remove('deals__close--disabled');
     };
 
+    /**
+     * Attaches modal event listeners and initializes the unlocked deals count.
+     */
     init = () => {
         if (!this.modal) return;
 
