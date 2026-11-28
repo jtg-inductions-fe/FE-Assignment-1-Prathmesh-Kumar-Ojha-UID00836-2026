@@ -281,7 +281,7 @@
             &--expired {
                 border-color: rgba($primitive-black, 0.35);
                 background-image: none;
-                background-color: #efefef;
+                background-color: $primitive-white-smoke;
 
                 .deals__win-duration {
                     color: rgba($primitive-black, 0.45);
@@ -357,7 +357,7 @@
             }
 
             &--copied {
-                color: #16a34a;
+                color: $primitive-pigment-green;
 
                 .fa-clone {
                     display: none;

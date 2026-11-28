@@ -543,7 +543,11 @@
             </div>
         </footer>
 
-        <dialog id="special-deals" class="deals" role="dialog">
+        <dialog
+            id="special-deals"
+            class="deals"
+            aria-labelledby="deals-heading"
+        >
             <form class="deals__close-form" method="dialog">
                 <button
                     type="submit"
@@ -560,7 +564,7 @@
                     </div>
                     <div class="deals__header-title">SPECIAL DEALS</div>
                 </div>
-                <div class="deals__heading">Spin & Win!</div>
+                <div id="deals-heading" class="deals__heading">Spin & Win!</div>
                 <div class="deals__desc">
                     Tap the center of the wheel to spin
                 </div>
@@ -588,7 +592,7 @@
                     Loading...
                 </div>
             </div>
-            <div class="deals__win">
+            <div class="deals__win" aria-live="polite">
                 <span class="deals__win-message"> You win! </span>
                 <div class="deals__win-prize">
                     <div class="deals__win-text">

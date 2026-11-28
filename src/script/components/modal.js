@@ -244,6 +244,13 @@ export class Modal {
             this.spinButton.disabled = this.wheelDeals.length === 0;
         }
 
+        if (!this.isUnlockedView && this.desc) {
+            this.desc.textContent =
+                this.deals.length === 0
+                    ? 'Unable to load deals. Please try again.'
+                    : 'Tap the center of the wheel to spin';
+        }
+
         this.prizeElements.forEach((_, index) => {
             this.setSliceDeal(index, this.wheelDeals[index]);
         });
@@ -521,6 +528,7 @@ export class Modal {
         if (!this.activeCopyButton) return;
 
         this.activeCopyButton.classList.remove('deals__win-copy--copied');
+        this.activeCopyButton.setAttribute('aria-label', 'Copy promo code');
         this.activeCopyButton = null;
     };
 
@@ -544,6 +552,7 @@ export class Modal {
                 this.resetCopyIndicator();
                 this.activeCopyButton = copyButton;
                 copyButton.classList.add('deals__win-copy--copied');
+                copyButton.setAttribute('aria-label', 'Copied');
                 this.copyTimeout = setTimeout(() => {
                     this.resetCopyIndicator();
                 }, 1500);
