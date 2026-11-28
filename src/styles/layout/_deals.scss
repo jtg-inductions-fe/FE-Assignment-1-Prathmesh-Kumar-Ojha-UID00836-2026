@@ -1,8 +1,5 @@
 @use '../abstracts' as *;
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
-
 .deals {
     display: flex;
     position: fixed;
@@ -43,7 +40,7 @@
         width: rem(16);
         height: rem(16);
 
-        &--disabled {
+        &:disabled {
             cursor: not-allowed;
         }
 
@@ -86,13 +83,11 @@
     }
 
     &__heading {
-        display: flex;
         font-weight: 700;
         font-size: rem(20);
     }
 
     &__desc {
-        display: flex;
         margin-top: spacing(0.5);
         font-size: rem(12);
     }
@@ -106,7 +101,6 @@
         margin-top: spacing(1);
 
         &-pointer {
-            display: flex;
             z-index: 2;
             clip-path: polygon(0 0, 100% 0, 50% 100%);
             background-color: $primitive-dark-gray;
@@ -117,13 +111,13 @@
         &-spinner {
             display: grid;
             position: relative;
-            bottom: 4px;
+            bottom: spacing(1);
             grid-template-rows: repeat(2, 1fr);
             grid-template-columns: repeat(2, 1fr);
             align-items: center;
             justify-items: center;
             gap: spacing(1);
-            border-radius: rem(250);
+            border-radius: 50%;
             padding: spacing(1.25);
             width: rem(228);
             height: rem(228);
@@ -143,10 +137,6 @@
                 background: $primitive-whisper;
                 font-weight: 600;
                 font-size: rem(14);
-            }
-
-            &--disabled {
-                cursor: not-allowed;
             }
         }
 
@@ -224,6 +214,15 @@
             width: rem(44);
             height: rem(44);
 
+            &:disabled {
+                cursor: not-allowed;
+                background: $primitive-dark-gray;
+
+                .deals__wheel-center-text {
+                    color: $primitive-dark-gray;
+                }
+            }
+
             &-text {
                 display: flex;
                 justify-content: center;
@@ -244,9 +243,7 @@
         display: none;
         row-gap: spacing(2.5);
         flex-direction: column;
-        justify-content: center;
         margin-top: spacing(0.5);
-        text-align: center;
 
         &--visible {
             display: flex;
@@ -255,6 +252,7 @@
         &-message {
             font-weight: 700;
             font-size: rem(12);
+            text-align: center;
             word-spacing: spacing(0.5);
         }
 
@@ -263,7 +261,8 @@
             column-gap: spacing(3);
             justify-content: space-between;
             align-items: center;
-            border: 1px solid rgba($color: $primitive-radical-red, $alpha: 0.2);
+            border: rem(1) solid
+                rgba($color: $primitive-radical-red, $alpha: 0.2);
             border-radius: rem(16);
             background-image: linear-gradient(
                 90deg,
@@ -285,11 +284,6 @@
                     border-color: rgba($primitive-black, 0.2);
                     background-color: $color-surface-default;
                 }
-
-                .deals__win-copy {
-                    cursor: not-allowed;
-                    color: rgba($primitive-black, 0.35);
-                }
             }
         }
 
@@ -298,20 +292,16 @@
             row-gap: spacing(1.5);
             flex-direction: column;
             min-width: 0;
-            text-align: left;
         }
 
         &-name {
-            display: flex;
             font-weight: 700;
             font-size: rem(13);
             line-height: 1.25;
             letter-spacing: -0.25px;
-            text-align: left;
         }
 
         &-duration {
-            display: flex;
             color: $primitive-blue-violet;
             font-size: rem(12);
         }
@@ -324,9 +314,7 @@
         }
 
         &-code {
-            display: flex;
             flex-shrink: 0;
-            align-items: center;
             border: rem(1) solid $primitive-black;
             border-radius: rem(4);
             padding: spacing(0.75, 2);
@@ -347,7 +335,12 @@
             background: none;
             width: rem(16);
             height: rem(16);
-            color: rgba($color: $primitive-radical-red, $alpha: 1);
+            color: $primitive-radical-red;
+
+            &:disabled {
+                cursor: not-allowed;
+                color: rgba($primitive-black, 0.35);
+            }
 
             .fa-clone,
             .fa-check {
@@ -355,9 +348,21 @@
                 height: rem(16);
             }
 
+            .fa-check {
+                display: none;
+            }
+
             &--copied {
                 transform: none;
                 color: #16a34a;
+
+                .fa-clone {
+                    display: none;
+                }
+
+                .fa-check {
+                    display: block;
+                }
             }
         }
     }
@@ -369,11 +374,19 @@
         max-height: rem(290);
         overflow-y: auto;
 
-        &-empty {
+        &:empty::after {
+            display: block;
             padding-block: spacing(6);
+            content: 'No deals unlocked yet.';
             color: $color-text-low-emphasis;
             font-size: rem(13);
             text-align: center;
+        }
+    }
+
+    &--spinning {
+        .deals__wheel-spinner--loaded {
+            cursor: not-allowed;
         }
     }
 

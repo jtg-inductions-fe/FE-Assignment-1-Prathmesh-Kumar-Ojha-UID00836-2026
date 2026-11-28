@@ -31,6 +31,12 @@
         <meta property="og:url" content="%VITE_SITE_URL%/" />
         <link rel="preconnect" href="https://rsms.me/" />
         <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+        />
         <link
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
@@ -538,9 +544,15 @@
         </footer>
 
         <dialog id="special-deals" class="deals" role="dialog">
-            <button type="button" class="deals__close" aria-label="Close deals">
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-            </button>
+            <form method="dialog">
+                <button
+                    type="submit"
+                    class="deals__close"
+                    aria-label="Close deals"
+                >
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </form>
             <div class="deals__header">
                 <div class="deals__header-top">
                     <div class="deals__header-icon">
@@ -568,7 +580,7 @@
                     <div class="deals__wheel-prize deals__wheel-prize--yellow">
                         <span> VIP Lounge Access </span>
                     </div>
-                    <button class="deals__wheel-center">
+                    <button type="button" class="deals__wheel-center">
                         <div class="deals__wheel-center-text">Spin</div>
                     </button>
                 </div>
@@ -585,14 +597,22 @@
                     </div>
                     <div class="deals__win-coupon">
                         <span class="deals__win-code">FLY20-ABCD</span>
-                        <button class="deals__win-copy">
-                            <i class="fa-regular fa-clone"></i>
+                        <button
+                            type="button"
+                            class="deals__win-copy"
+                            aria-label="Copy promo code"
+                        >
+                            <i
+                                class="fa-regular fa-clone"
+                                aria-hidden="true"
+                            ></i>
+                            <i class="fa-solid fa-check" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
             </div>
             <div class="deals__unlocked"></div>
-            <button class="deals__button">
+            <button type="button" class="deals__button">
                 <div class="deals__button-text">View All Unlocked Deals</div>
                 <div class="deals__button-indicator">3</div>
             </button>

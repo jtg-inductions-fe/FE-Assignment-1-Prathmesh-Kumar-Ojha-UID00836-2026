@@ -20,6 +20,7 @@ export class Modal {
         this.wheelContainer = document.querySelector('.deals__wheel');
         this.pointer = document.querySelector('.deals__wheel-pointer');
         this.wheel = document.querySelector('.deals__wheel-spinner--loaded');
+        this.spinButton = document.querySelector('.deals__wheel-center');
         this.prizeElements = Array.from(
             document.querySelectorAll('.deals__wheel-prize'),
         );
@@ -28,7 +29,6 @@ export class Modal {
         this.winName = document.querySelector('.deals__win-name');
         this.winDuration = document.querySelector('.deals__win-duration');
         this.winCode = document.querySelector('.deals__win-code');
-        this.copyButton = document.querySelector('.deals__win-copy');
         this.unlockedList = document.querySelector('.deals__unlocked');
         this.toggleButtonText = document.querySelector('.deals__button-text');
         this.unlockedIndicator = document.querySelector(
@@ -45,6 +45,7 @@ export class Modal {
         this.copyTimeout = null;
         this.activeCopyButton = null;
         this.isUnlockedView = false;
+        this.lastWonIndex = null;
         this.currentRotation = Number(this.wheel?.dataset.rotation) || 0;
     }
 
@@ -197,36 +198,54 @@ export class Modal {
     };
 
     /**
+     * Returns non-availed deals from the loaded pool.
+     * @returns {Array<Object>}
+     */
+    getAvailableDeals = () => {
+        const availedCodes = new Set(
+            this.getActiveAvailed().map((entry) => entry.promoCode),
+        );
+        return this.deals.filter((deal) => !availedCodes.has(deal.promoCode));
+    };
+
+    /**
+     * Updates a single wheel slice's label and deal index.
+     * @param {number} index
+     * @param {Object|undefined} deal
+     */
+    setSliceDeal = (index, deal) => {
+        const prizeEl = this.prizeElements[index];
+        const labelEl = prizeEl?.querySelector('span');
+        if (!labelEl) return;
+
+        if (deal) {
+            labelEl.textContent = deal.label;
+            prizeEl.dataset.dealIndex = String(index);
+        } else {
+            labelEl.textContent = 'No offers';
+            delete prizeEl.dataset.dealIndex;
+        }
+    };
+
+    /**
      * Populates the wheel slices with random non-availed deals or "No offers".
      */
     renderWheelPrizes = () => {
         this.updateUnlockedCount();
-        if (this.deals.length === 0 || this.prizeElements.length === 0) return;
-
-        const availedCodes = new Set(
-            this.getActiveAvailed().map((entry) => entry.promoCode),
-        );
-        const availableDeals = this.deals.filter(
-            (deal) => !availedCodes.has(deal.promoCode),
-        );
+        this.lastWonIndex = null;
+        if (this.prizeElements.length === 0) return;
 
         this.wheelDeals = this.pickRandomDeals(
-            availableDeals,
+            this.getAvailableDeals(),
             this.prizeElements.length,
         );
 
-        this.prizeElements.forEach((prizeEl, index) => {
-            const deal = this.wheelDeals[index];
-            const labelEl = prizeEl.querySelector('span');
-            if (!labelEl) return;
+        if (this.spinButton) {
+            this.spinButton.disabled = this.wheelDeals.length === 0;
+        }
 
-            if (deal) {
-                labelEl.textContent = deal.label;
-                prizeEl.dataset.dealIndex = String(index);
-            } else {
-                labelEl.textContent = 'No offers';
-                delete prizeEl.dataset.dealIndex;
-            }
+        this.prizeElements.forEach((_, index) => {
+            this.setSliceDeal(index, this.wheelDeals[index]);
         });
     };
 
@@ -264,6 +283,7 @@ export class Modal {
         this.winSection?.classList.add('deals__win--visible');
         this.winTimeout = setTimeout(() => {
             this.hideWinDetails();
+            this.renderWheelPrizes();
         }, 5000);
     };
 
@@ -295,16 +315,6 @@ export class Modal {
             .finally(() => {
                 this.setLoading(false);
             });
-    };
-
-    /**
-     * Closes the modal when clicking the close button outside a spin.
-     * @param {MouseEvent} event
-     */
-    handleClose = (event) => {
-        const closeButton = event.target.closest('.deals__close');
-        if (!closeButton || this.spinAnimation) return;
-        this.modal.close();
     };
 
     /**
@@ -341,8 +351,22 @@ export class Modal {
         const spinButton = event.target.closest('.deals__wheel-center');
         if (!spinButton || this.spinAnimation) return;
 
-        this.renderWheelPrizes();
-        if (this.wheelDeals.length === 0) return;
+        if (this.lastWonIndex !== null) {
+            const wheelCodes = new Set(
+                this.wheelDeals.filter(Boolean).map((deal) => deal.promoCode),
+            );
+            const [replacement] = this.pickRandomDeals(
+                this.getAvailableDeals().filter(
+                    (deal) => !wheelCodes.has(deal.promoCode),
+                ),
+                1,
+            );
+            this.wheelDeals[this.lastWonIndex] = replacement;
+            this.setSliceDeal(this.lastWonIndex, replacement);
+            this.lastWonIndex = null;
+        }
+
+        if (!this.wheelDeals.some(Boolean)) return;
 
         const randomRotation = Math.floor(Math.random() * 360);
         let finalRotation = this.currentRotation + 360 * 2.5 + randomRotation;
@@ -365,15 +389,11 @@ export class Modal {
                 onPlay: () => {
                     this.hideWinDetails();
                     this.modal.classList.add('deals--spinning');
-                    this.wheel.classList.add('deals__wheel-spinner--disabled');
-                    this.closeButton.classList.add('deals__close--disabled');
+                    this.closeButton.disabled = true;
                 },
                 onComplete: () => {
                     this.modal.classList.remove('deals--spinning');
-                    this.wheel.classList.remove(
-                        'deals__wheel-spinner--disabled',
-                    );
-                    this.closeButton.classList.remove('deals__close--disabled');
+                    this.closeButton.disabled = false;
                     this.spinAnimation = null;
 
                     const winnerEl = this.getWinner();
@@ -384,8 +404,15 @@ export class Modal {
                                 ? this.wheelDeals[Number(dealIndex)]
                                 : null;
                         if (deal) {
+                            this.lastWonIndex = Number(dealIndex);
                             const expiresAt = this.availDeal(deal);
                             this.updateWinDetails(deal, expiresAt);
+                            if (
+                                this.spinButton &&
+                                this.getAvailableDeals().length === 0
+                            ) {
+                                this.spinButton.disabled = true;
+                            }
                         }
                     }
                 },
@@ -420,10 +447,6 @@ export class Modal {
         const copyBtn = card.querySelector('.deals__win-copy');
         copyBtn.disabled = isExpired;
         copyBtn.classList.remove('deals__win-copy--copied');
-        const icon = copyBtn.querySelector('i');
-        if (icon) {
-            icon.className = 'fa-regular fa-clone';
-        }
 
         return card;
     };
@@ -436,14 +459,7 @@ export class Modal {
 
         const availed = this.getAvailedDeals();
         this.unlockedList.replaceChildren();
-
-        if (availed.length === 0) {
-            const empty = document.createElement('p');
-            empty.className = 'deals__unlocked-empty';
-            empty.textContent = 'No deals unlocked yet.';
-            this.unlockedList.appendChild(empty);
-            return;
-        }
+        if (availed.length === 0) return;
 
         const cards = [...availed]
             .reverse()
@@ -505,10 +521,6 @@ export class Modal {
         if (!this.activeCopyButton) return;
 
         this.activeCopyButton.classList.remove('deals__win-copy--copied');
-        const icon = this.activeCopyButton.querySelector('i');
-        if (icon) {
-            icon.className = 'fa-regular fa-clone';
-        }
         this.activeCopyButton = null;
     };
 
@@ -532,10 +544,6 @@ export class Modal {
                 this.resetCopyIndicator();
                 this.activeCopyButton = copyButton;
                 copyButton.classList.add('deals__win-copy--copied');
-                const icon = copyButton.querySelector('i');
-                if (icon) {
-                    icon.className = 'fa-solid fa-check';
-                }
                 this.copyTimeout = setTimeout(() => {
                     this.resetCopyIndicator();
                 }, 1500);
@@ -561,6 +569,7 @@ export class Modal {
             this.setUnlockedView(false);
         }
         this.hideWinDetails();
+        this.lastWonIndex = null;
         this.spinAnimation?.stop();
         this.spinAnimation = null;
 
@@ -571,8 +580,7 @@ export class Modal {
         animate(this.wheel, { rotate: 0 }, { duration: 0 });
 
         this.modal.classList.remove('deals--spinning');
-        this.wheel.classList.remove('deals__wheel-spinner--disabled');
-        this.closeButton.classList.remove('deals__close--disabled');
+        this.closeButton.disabled = false;
     };
 
     /**
@@ -585,7 +593,6 @@ export class Modal {
         this.openLink?.addEventListener('click', this.loadDeals);
 
         this.modal.addEventListener('click', (event) => {
-            this.handleClose(event);
             this.handleSpin(event);
             this.handleCopy(event);
             this.handleToggleView(event);
