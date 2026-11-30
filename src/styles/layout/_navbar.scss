@@ -68,7 +68,6 @@ $_navbar-back-control-background: primitive.$very-light-grey;
         column-gap: spacing(16);
         flex-direction: column;
         justify-content: center;
-        align-items: left;
         padding-top: spacing(1);
 
         & > :first-child {
@@ -79,9 +78,14 @@ $_navbar-back-control-background: primitive.$very-light-grey;
             }
         }
 
+        @include respond-to('tablet') {
+            min-width: 100%;
+        }
+
         @include respond-to('desktop') {
             flex-direction: row;
             align-items: center;
+            min-width: 0;
         }
     }
 
@@ -144,6 +148,7 @@ $_navbar-back-control-background: primitive.$very-light-grey;
     pointer-events: none;
 
     @include respond-to('tablet') {
+        align-items: flex-end;
         transform: translateX(-100%);
     }
 
@@ -177,6 +182,10 @@ $_navbar-back-control-background: primitive.$very-light-grey;
         transform-origin: center;
         width: rem(40);
         height: rem(40);
+
+        @include respond-to('tablet') {
+            transform: rotate(180deg);
+        }
 
         &--rotated {
             transform: rotate(180deg);

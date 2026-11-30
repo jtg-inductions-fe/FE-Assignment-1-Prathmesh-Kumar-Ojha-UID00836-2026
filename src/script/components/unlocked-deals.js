@@ -1,5 +1,6 @@
 const AVAILED_STORAGE_KEY = 'travlog_availed_deals';
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
+const DEFAULT_VALIDITY_DAYS = 7;
 
 /**
  * Manages availed coupons, TTL expiration, and list rendering.
@@ -61,10 +62,14 @@ export class UnlockedDeals {
         if (!deal) return null;
 
         const now = Date.now();
-        const expiresAt =
-            typeof deal.validFor === 'number'
-                ? now + deal.validFor * MS_PER_DAY
-                : null;
+        const validityDays =
+            typeof deal.validFor === 'number' &&
+            Number.isFinite(deal.validFor) &&
+            deal.validFor > 0
+                ? deal.validFor
+                : DEFAULT_VALIDITY_DAYS;
+        const expiresAt = now + validityDays * MS_PER_DAY;
+
         const availed = [
             ...this.getAvailedDeals(),
             { ...deal, availedAt: now, expiresAt },

@@ -169,16 +169,20 @@ $color-border-pointer: color.change($color-text-primary, $alpha: 0.1);
         justify-content: center;
 
         .fa-solid {
+            cursor: pointer;
             border-radius: 50%;
             width: rem(24);
             height: rem(24);
             font-size: rem(24);
+
+            &:hover {
+                background-color: rgba($color-text-primary, $alpha: 0.05);
+            }
         }
 
         &--bullet {
             transition: color 0.2s ease;
-            cursor: pointer;
-            color: color.change($color-text-primary, $alpha: 0.05);
+            color: rgba($color-text-primary, $alpha: 0.05);
         }
 
         &--active {
@@ -221,7 +225,6 @@ $color-border-pointer: color.change($color-text-primary, $alpha: 0.1);
                 background-color 150ms ease,
                 border-color 150ms ease,
                 box-shadow 150ms ease;
-            cursor: pointer;
             border: rem(1) solid $color-border-pointer;
             border-radius: rem(64);
             background-color: $color-surface-default;

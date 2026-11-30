@@ -30,6 +30,7 @@ export class Modal {
         this.copyTimeout = null;
         this.activeCopyButton = null;
         this.isUnlockedView = false;
+        this.hasFetched = false;
 
         this.unlockedDeals = new UnlockedDeals();
         this.wheel = new Wheel({
@@ -126,25 +127,35 @@ export class Modal {
      * @returns {Promise<Array<Object>>}
      */
     loadDeals = () => {
+        if (this.deals.length === 0) {
+            const cached = this.getCachedDeals();
+            if (cached.length > 0) {
+                this.deals = cached;
+            }
+        } // Checking cache before calling API
+
         if (this.deals.length > 0) {
             this.renderWheel();
             this.wheel.setLoading(false);
-            return this.fetchDealsFromApi();
-        } // Adds deals to localStorage in bg if deals are already loaded.
-
-        const cached = this.getCachedDeals();
-
-        if (cached.length > 0) {
-            this.deals = cached;
-            this.renderWheel();
-            this.wheel.setLoading(false);
-            return this.fetchDealsFromApi();
         }
 
-        this.wheel.setLoading(true);
+        if (this.hasFetched) {
+            return Promise.resolve(this.deals);
+        } // Fetch only once per session
+
+        if (this.deals.length === 0) {
+            this.wheel.setLoading(true);
+        }
+
         return this.fetchDealsFromApi()
-            .then(() => {
-                this.renderWheel();
+            .then((deals) => {
+                if (deals.length > 0) {
+                    this.hasFetched = true;
+                }
+
+                if (!this.wheel.isSpinning()) {
+                    this.renderWheel();
+                }
             })
             .finally(() => {
                 this.wheel.setLoading(false);

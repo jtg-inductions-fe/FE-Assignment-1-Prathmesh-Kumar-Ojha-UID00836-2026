@@ -111,6 +111,11 @@
             width: rem(16);
         }
 
+        &-container {
+            @extend %flex-center;
+            position: relative;
+        }
+
         &-spinner {
             display: grid;
             position: relative;
