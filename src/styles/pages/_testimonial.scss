@@ -169,6 +169,9 @@ $color-border-pointer: color.change($color-text-primary, $alpha: 0.1);
         justify-content: center;
 
         .fa-solid {
+            border-radius: 50%;
+            width: rem(24);
+            height: rem(24);
             font-size: rem(24);
         }
 
@@ -225,6 +228,11 @@ $color-border-pointer: color.change($color-text-primary, $alpha: 0.1);
             width: rem(16);
             height: rem(16);
             pointer-events: auto;
+
+            &:hover,
+            &:focus-visible {
+                background-color: $color-border-pointer;
+            }
 
             @include fluid('padding', 31, 48, 48);
 

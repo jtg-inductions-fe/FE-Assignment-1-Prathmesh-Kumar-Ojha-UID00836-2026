@@ -43,6 +43,7 @@
             crossorigin="anonymous"
             referrerpolicy="no-referrer"
         />
+        <link rel="stylesheet" href="src/styles/main.scss" />
     </head>
 
     <body>
@@ -249,7 +250,7 @@
                                 src="/assets/images/illustrations/play.svg"
                                 alt="Play icon"
                             />
-                            <p class="button__text">Watch Demo</p>
+                            <span class="button__text">Watch Demo</span>
                         </button>
                     </div>
                 </div>
@@ -320,27 +321,27 @@
                     <ul class="travel__point-stat">
                         <li class="travel__point-stat-item">
                             <h4 class="travel__point-stat-heading">500+</h4>
-                            <div class="travel__point-stat-body">
+                            <span class="travel__point-stat-body">
                                 Holiday Package
-                            </div>
+                            </span>
                         </li>
                         <li class="travel__point-stat-item">
                             <h4 class="travel__point-stat-heading">100</h4>
-                            <div class="travel__point-stat-body">
+                            <span class="travel__point-stat-body">
                                 Luxury Hotel
-                            </div>
+                            </span>
                         </li>
                         <li class="travel__point-stat-item">
                             <h4 class="travel__point-stat-heading">7</h4>
-                            <div class="travel__point-stat-body">
+                            <span class="travel__point-stat-body">
                                 Premium Airlines
-                            </div>
+                            </span>
                         </li>
                         <li class="travel__point-stat-item">
                             <h4 class="travel__point-stat-heading">2k+</h4>
-                            <div class="travel__point-stat-body">
+                            <span class="travel__point-stat-body">
                                 Happy Customer
-                            </div>
+                            </span>
                         </li>
                         <li
                             class="travel__point-stat-decorator"
@@ -523,10 +524,15 @@
                     </div>
                     <ul class="footer__list" role="list" aria-expanded="false">
                         <li class="footer__item">
-                            <a href="tel:+0092123456789"> +00 92 1234 56789 </a>
+                            <a class="footer__link" href="tel:+0092123456789">
+                                +00 92 1234 56789
+                            </a>
                         </li>
                         <li class="footer__item">
-                            <a href="mailto:info@travlog.com">
+                            <a
+                                class="footer__link"
+                                href="mailto:info@travlog.com"
+                            >
                                 info@travlog.com
                             </a>
                         </li>

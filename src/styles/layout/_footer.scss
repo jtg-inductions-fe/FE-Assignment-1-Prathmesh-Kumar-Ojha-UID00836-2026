@@ -121,6 +121,13 @@
             height: rem(32);
             color: $color-surface-default;
             font-size: rem(20);
+
+            &:hover,
+            &:focus-visible {
+                border: rem(2) solid;
+                background-color: $color-surface-default;
+                color: $color-primary-btn;
+            }
         }
     }
 
@@ -226,14 +233,15 @@
         @include respond-to('tablet') {
             font-size: rem(18);
         }
-
-        & > a {
-            color: $color-text-muted;
-        }
     }
 
     &__link {
         color: $color-text-muted;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline rem(2);
+        }
     }
 
     &__address {

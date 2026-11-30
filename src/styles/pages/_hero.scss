@@ -320,7 +320,6 @@ $shadow-button-primary:
                 box-shadow: $shadow-button-primary;
                 padding-top: spacing(6.75);
                 padding-bottom: spacing(5.75);
-                color: $color-border-subtle;
 
                 @include respond-to('tablet') {
                     margin-top: spacing(0.5);
@@ -333,12 +332,16 @@ $shadow-button-primary:
                 z-index: $z-up;
                 margin-top: spacing(6);
                 border: rem(2) solid $color-border-subtle;
-                background: $color-surface-default;
                 padding: spacing(6, 0);
 
                 @include respond-to('tablet') {
                     margin: 0;
                     padding: spacing(4.5, 8);
+                }
+
+                &:active,
+                &:focus-visible {
+                    border-color: $color-text-high-emphasis;
                 }
             }
 

@@ -121,7 +121,6 @@ $_navbar-back-control-background: primitive.$very-light-grey;
         }
 
         .button {
-            margin: 0;
             @include fluid(padding-top, 9, 18, 18);
             @include fluid(padding-bottom, 9, 16, 16);
             @include fluid(padding-inline, 9, 32, 32);
@@ -178,10 +177,6 @@ $_navbar-back-control-background: primitive.$very-light-grey;
         transform-origin: center;
         width: rem(40);
         height: rem(40);
-
-        @include respond-to('tablet') {
-            transform: rotate(180deg);
-        }
 
         &--rotated {
             transform: rotate(180deg);
