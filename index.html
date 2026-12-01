@@ -54,26 +54,11 @@
             </p>
         </noscript>
 
-        <header class="navbar-wrapper">
-            <!-- Navbar -->
-            <nav class="navbar" aria-label="Main navigation">
-                <!-- Hamburger -->
-                <button
-                    class="navbar__menu-toggle"
-                    id="nav-hamburger"
-                    aria-label="Open menu"
-                    aria-expanded="false"
-                    aria-controls="nav-drawer"
-                >
-                    <img
-                        src="/assets/menu.svg"
-                        alt="Hamburger menu icon"
-                        class="navbar__menu-icon"
-                    />
-                </button>
-
+        <header class="navbar">
+            <!-- Main Navbar -->
+            <nav class="navbar__container" aria-label="Main navigation">
                 <!-- Logo -->
-                <a href="/" class="navbar__logo" aria-label="Travelog home">
+                <a href="#" class="navbar__logo" aria-label="Travelog home">
                     <img
                         src="/assets/logos/logo.svg"
                         alt="Travlog logo"
@@ -81,59 +66,59 @@
                     />
                 </a>
 
-                <!-- Navigation links -->
-                <ul class="navbar__list" id="nav-drawer" role="list">
-                    <li class="navbar__item">
-                        <a href="" class="navbar__link">Home</a>
-                    </li>
-                    <li class="navbar__item">
-                        <a href="#partners" class="navbar__link">Discover</a>
-                    </li>
-                    <li class="navbar__item">
-                        <a
-                            href="#special-deals"
-                            class="navbar__link navbar__link--deals"
-                        >
-                            Special Deals
-                        </a>
-                    </li>
-                    <li class="navbar__item">
-                        <a href="#contact" class="navbar__link">Contact</a>
-                    </li>
-                </ul>
+                <!-- Menu -->
+                <div class="navbar__menu">
+                    <!-- Hamburger -->
+                    <button
+                        class="navbar__menu-toggle"
+                        id="nav-hamburger"
+                        aria-label="Open menu"
+                        aria-expanded="false"
+                        aria-controls="nav-drawer"
+                    >
+                        <img
+                            src="/assets/menu.svg"
+                            alt=""
+                            class="navbar__menu-icon"
+                        />
+                    </button>
 
-                <!-- CTA buttons -->
+                    <!-- Navigation Links -->
+                    <ul class="navbar__list" id="nav-drawer" role="list">
+                        <li class="navbar__item">
+                            <a href="#" class="navbar__link">Home</a>
+                        </li>
+
+                        <li class="navbar__item">
+                            <a href="#partners" class="navbar__link"
+                                >Discover</a
+                            >
+                        </li>
+
+                        <li class="navbar__item">
+                            <a
+                                href="#special-deals"
+                                class="navbar__link navbar__link--deals"
+                            >
+                                Special Deals
+                            </a>
+                        </li>
+
+                        <li class="navbar__item">
+                            <a href="#contact" class="navbar__link">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- CTA Actions -->
                 <div class="navbar__actions">
                     <button class="button button--ghost">Log In</button>
                     <button class="button button--primary">Sign Up</button>
                 </div>
             </nav>
 
-            <!-- Navigation drawer -->
-            <nav class="navbar-drawer" id="navbar-overlay">
-                <button
-                    type="button"
-                    class="navbar-drawer__close-button"
-                    id="back-button"
-                    aria-label="Close menu"
-                    aria-controls="nav-drawer"
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                        focusable="false"
-                        class="navbar-drawer__icon"
-                    >
-                        <path d="m15 18-6-6 6-6" />
-                    </svg>
-                </button>
-            </nav>
+            <!-- Navigation Drawer -->
+            <div class="navbar__drawer"></div>
         </header>
 
         <main class="container">

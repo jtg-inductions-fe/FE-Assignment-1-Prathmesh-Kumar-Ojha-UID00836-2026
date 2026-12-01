@@ -8,19 +8,18 @@ export class Navbar {
      */
     constructor() {
         this.navbar = document.querySelector('.navbar');
+        this.navbarContainer = document.querySelector('.navbar__container');
+        this.menuWrapper = document.querySelector('.navbar__menu');
         this.menu = document.querySelector('.navbar__menu-toggle');
         this.logoLink = document.querySelector('.navbar__logo');
         this.actions = document.querySelector('.navbar__actions');
         this.navLinkContainer = document.querySelector('.navbar__list');
-        this.navOverlay = document.querySelector('.navbar-drawer');
-        this.back = document.querySelector('.navbar-drawer__close-button');
-        this.backIcon = this.back.querySelector('.navbar-drawer__icon');
+        this.navOverlay = document.querySelector('.navbar__drawer');
         this.mobileQuery = window.matchMedia('(width <= 430px)');
         this.desktopQuery = window.matchMedia('(width > 1024px)');
         this.modal = document.querySelector('.deals');
 
         this.isDrawerOpen = false;
-        this.isDrawerClosing = false;
         this.pendingModalOpen = false;
     }
 
@@ -34,20 +33,24 @@ export class Navbar {
     }
 
     /**
-     * Synchronizes drawer state, ARIA attributes, layout visibility, and browser history.
+     * Synchronizes drawer state, ARIA attributes, and browser history.
      * @param {boolean} isOpen - Whether the drawer should be open.
+     * @param {Object} [options] - Optional state update flags.
+     * @param {boolean} [options.skipHistoryBack=false] - Skips calling history.back() when closing for navigation.
      */
-    setDrawerState = (isOpen) => {
+    setDrawerState = (isOpen, { skipHistoryBack = false } = {}) => {
         this.isDrawerOpen = isOpen;
-        this.isDrawerClosing = false;
 
         this.menu.setAttribute('aria-expanded', String(isOpen));
-        this.navOverlay.classList.toggle('navbar-drawer--active', isOpen);
-        this.navbar.classList.toggle('navbar--hidden', isOpen);
+        this.menu.setAttribute(
+            'aria-label',
+            isOpen ? 'Close menu' : 'Open menu',
+        );
+        this.navOverlay.classList.toggle('navbar__drawer--active', isOpen);
 
         if (isOpen) {
             history.pushState({ isDrawerOpen: true }, '');
-        } else if (history.state?.isDrawerOpen) {
+        } else if (!skipHistoryBack && history.state?.isDrawerOpen) {
             history.back();
         }
     };
@@ -59,108 +62,101 @@ export class Navbar {
         const drawerIsClosed = !this.isDrawerOpen;
 
         if (drawerIsClosed) {
-            this.navOverlay.classList.add('navbar-drawer--resizing');
+            this.navOverlay.classList.add('navbar__drawer--resizing');
         }
 
-        if (this.mobileQuery.matches) {
-            this.navbar.insertBefore(this.logoLink, this.menu);
+        if (this.currentDevice === 'tablet') {
+            this.navbarContainer.insertBefore(this.menuWrapper, this.logoLink);
         } else {
-            this.navbar.insertBefore(this.menu, this.logoLink);
+            this.navbarContainer.insertBefore(this.logoLink, this.menuWrapper);
         }
 
         if (this.currentDevice === 'desktop') {
-            this.navbar.insertBefore(this.navLinkContainer, this.actions);
+            this.menuWrapper.appendChild(this.navLinkContainer);
 
-            if (this.isDrawerOpen || this.isDrawerClosing) {
+            if (this.isDrawerOpen) {
+                this.pendingModalOpen = false;
                 this.setDrawerState(false);
             }
         } else {
             this.navOverlay.appendChild(this.navLinkContainer);
         }
 
+        if (this.actions) {
+            if (this.currentDevice === 'mobile') {
+                this.navOverlay.appendChild(this.actions);
+            } else {
+                this.navbarContainer.appendChild(this.actions);
+            }
+        }
+
         if (drawerIsClosed) {
             this.navOverlay.getBoundingClientRect();
 
             requestAnimationFrame(() => {
-                this.navOverlay.classList.remove('navbar-drawer--resizing');
+                this.navOverlay.classList.remove('navbar__drawer--resizing');
             });
         }
     };
 
     /**
-     * Opens the mobile/tablet navigation drawer and updates the button accessibility state.
-     */
-    openDrawer = () => {
-        if (this.isDrawerOpen || this.isDrawerClosing) return;
-
-        this.setDrawerState(true);
-        this.backIcon.classList.remove('navbar-drawer__icon--rotated');
-    };
-
-    /**
-     * Closes the drawer after the back button transition completes.
+     * Closes the mobile/tablet navigation drawer and opens any pending modal after transition.
      */
     closeDrawer = () => {
-        if (!this.isDrawerOpen || this.isDrawerClosing) return;
+        if (!this.isDrawerOpen) return;
 
-        this.isDrawerClosing = true;
+        if (this.pendingModalOpen) {
+            const handleTransitionEnd = (event) => {
+                if (
+                    event.target !== this.navOverlay ||
+                    event.propertyName !== 'transform'
+                ) {
+                    return;
+                }
 
-        const handleTransitionEnd = (event) => {
-            if (
-                event.target !== this.backIcon ||
-                event.propertyName !== 'transform'
-            ) {
-                return;
-            }
+                this.navOverlay.removeEventListener(
+                    'transitionend',
+                    handleTransitionEnd,
+                );
 
-            this.backIcon.removeEventListener(
+                if (this.pendingModalOpen) {
+                    this.pendingModalOpen = false;
+                    if (this.modal && !this.modal.open) {
+                        this.modal.showModal();
+                    }
+                }
+            };
+
+            this.navOverlay.addEventListener(
                 'transitionend',
                 handleTransitionEnd,
             );
+        }
 
-            this.finishClosing();
-        };
-
-        this.backIcon.addEventListener('transitionend', handleTransitionEnd);
-
-        this.backIcon.classList.add('navbar-drawer__icon--rotated');
+        this.setDrawerState(false);
     };
 
     /**
-     * Binds menu button and overlay dismissal events used to control the drawer.
+     * Toggles the mobile/tablet navigation drawer open or closed.
      */
-    handleDrawer = () => {
-        this.menu.addEventListener('click', this.openDrawer);
+    toggleDrawer = () => {
+        if (this.isDrawerOpen) {
+            this.closeDrawer();
+            return;
+        }
 
-        this.navOverlay.addEventListener('click', (event) => {
-            if (event.target === this.navOverlay) {
-                this.closeDrawer();
-            }
-        });
-
-        document.addEventListener('click', this.openModal);
-
-        window.addEventListener('popstate', () => {
-            if (this.isDrawerOpen) {
-                this.closeDrawer();
-            }
-        });
-
-        this.back.addEventListener('click', this.closeDrawer);
+        this.pendingModalOpen = false;
+        this.setDrawerState(true);
     };
 
     /**
-     * Opens the deals modal when the deals link is clicked.
+     * Opens the deals modal directly or after the mobile/tablet drawer finishes closing.
      * @param {MouseEvent} event - The click event.
      */
     openModal = (event) => {
-        const dealsLink = event.target.closest('.navbar__link--deals');
-
-        if (!dealsLink) return;
-
         event.preventDefault();
 
-        if (this.isDrawerClosing || this.pendingModalOpen) return;
+        if (this.pendingModalOpen) return;
 
         if (this.isDrawerOpen) {
             this.pendingModalOpen = true;
@@ -168,31 +164,86 @@ export class Navbar {
             return;
         }
 
-        if (!this.modal.open) {
+        if (this.modal && !this.modal.open) {
             this.modal.showModal();
         }
     };
 
     /**
-     * Completes the drawer closing transition.
+     * Handles navbar link and logo clicks: opens the deals modal, closes an open drawer, and smooth-scrolls without reloading.
+     * Replaces the temporary drawer history entry on hash links so history.back() doesn't undo the scroll.
+     * @param {MouseEvent} event - The click event.
      */
-    finishClosing = () => {
-        this.setDrawerState(false);
+    handleLinkClick = (event) => {
+        const link = event.target.closest('.navbar__link, .navbar__logo');
+        if (!link) return;
 
-        if (this.pendingModalOpen) {
-            this.pendingModalOpen = false;
-            this.modal.showModal();
+        if (link.classList.contains('navbar__link--deals')) {
+            this.openModal(event);
+            return;
         }
 
-        setTimeout(() => {
-            this.backIcon.classList.remove('navbar-drawer__icon--rotated');
-        }, 200);
+        const href = link.getAttribute('href');
+        const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)',
+        ).matches;
+        const behavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+        if (href === '#') {
+            event.preventDefault();
+            if (this.isDrawerOpen) {
+                this.setDrawerState(false, { skipHistoryBack: true });
+                history.replaceState(
+                    null,
+                    '',
+                    window.location.pathname + window.location.search,
+                );
+            }
+            window.scrollTo({ top: 0, behavior });
+            return;
+        }
+
+        if (!this.isDrawerOpen) return;
+
+        if (href?.startsWith('#')) {
+            event.preventDefault();
+            const target = document.getElementById(href.slice(1));
+
+            this.setDrawerState(false, { skipHistoryBack: true });
+            history.replaceState(null, '', href);
+            target?.scrollIntoView({ behavior, block: 'start' });
+            return;
+        }
+
+        this.setDrawerState(false, { skipHistoryBack: true });
+    };
+
+    /**
+     * Binds menu toggle, outside-click dismissal, link handling, and history events for the drawer.
+     */
+    handleDrawer = () => {
+        this.menu.addEventListener('click', this.toggleDrawer);
+        this.navbar.addEventListener('click', this.handleLinkClick);
+
+        document.addEventListener('click', (event) => {
+            if (this.isDrawerOpen && !this.navbar.contains(event.target)) {
+                this.closeDrawer();
+            }
+        });
+
+        window.addEventListener('popstate', () => {
+            if (this.isDrawerOpen) {
+                this.closeDrawer();
+            }
+        });
     };
 
     /**
      * Initializes responsive behavior and drawer events.
      */
     init = () => {
+        if (!this.navbar || !this.navbarContainer) return;
+
         this.mobileQuery.addEventListener('change', this.adjustRegions);
         this.desktopQuery.addEventListener('change', this.adjustRegions);
         this.adjustRegions();
