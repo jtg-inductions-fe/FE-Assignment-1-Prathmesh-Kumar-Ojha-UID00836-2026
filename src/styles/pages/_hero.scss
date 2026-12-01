@@ -30,7 +30,7 @@ $shadow-button-primary:
     position: relative;
     flex-direction: column;
     align-items: center;
-    margin-top: spacing(26.5);
+    margin-top: spacing(23.5);
 
     @include fluid(padding-inline, 16, 126, 116);
 
@@ -275,7 +275,7 @@ $shadow-button-primary:
 
         @include respond-to('tablet') {
             max-width: rem(475);
-            font-size: 19px;
+            font-size: rem(19);
         }
 
         @include respond-to('desktop') {

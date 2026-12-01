@@ -156,10 +156,10 @@
             &-decorator {
                 display: none;
                 position: absolute;
-                top: -43px;
-                right: -59px;
+                top: spacing(-11);
+                right: spacing(-15);
                 place-items: center;
-                border-radius: 64px;
+                border-radius: rem(64);
                 background: $color-accent-yellow;
                 width: rem(112);
                 height: rem(112);
