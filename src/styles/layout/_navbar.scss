@@ -1,51 +1,57 @@
 @use '../abstracts' as *;
-@use '../abstracts/primitives' as primitive;
-@use '../components/buttons';
 
-// Navbar-specific colors
-$_navbar-back-control-background: primitive.$very-light-grey;
-
-.navbar-wrapper {
-    z-index: 10;
-    width: 100%;
-    max-width: $container-max;
-
-    @include fluid(padding-top, 40, 32, 64);
-    @include fluid(padding-left, 16, 68, 130);
-    @include fluid(padding-right, 20, 64, 118);
-}
+$navbar-shadow:
+    0 0 0 0 rgba(0, 0, 0, 0.1),
+    0 rem(5) rem(11) 0 rgba(0, 0, 0, 0.1),
+    0 rem(20) rem(20) 0 rgba(0, 0, 0, 0.09),
+    0 rem(45) rem(27) 0 rgba(0, 0, 0, 0.05),
+    0 rem(81) rem(32) 0 rgba(0, 0, 0, 0.01);
 
 .navbar {
-    display: flex;
     position: sticky;
     top: 0;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 0;
+    z-index: 10;
     font-size: $size-sm;
     font-family: $family-std-bold;
 
-    &--hidden {
-        visibility: hidden;
+    @include fluid(padding-top, 28, 40, 54);
+    @include fluid(padding-left, 0, 52, 114);
+    @include fluid(padding-right, 0, 44, 98);
+
+    &__container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        backdrop-filter: blur(rem(16));
+        box-shadow: $navbar-shadow;
+        border-radius: rem(16);
+        background-image: radial-gradient(
+            rgba($primitive-white, $alpha: 0.25),
+            rgba($primitive-white, $alpha: 0.65)
+        );
+        padding-inline: spacing(4, 5);
+        padding-block: spacing(3);
     }
 
-    &__menu-toggle,
-    &__logo {
-        padding: 0;
-        line-height: 0;
-    }
+    &__menu {
+        display: flex;
 
-    &__menu-toggle {
-        border: none;
-        background: none;
-        height: fit-content;
+        &-toggle {
+            border: none;
+            background: none;
+            padding: 0;
+            line-height: 0;
 
-        @include respond-to('desktop') {
-            display: none;
+            @include respond-to('desktop') {
+                display: none;
+            }
         }
     }
 
     &__logo {
+        padding: 0;
+        line-height: 0;
+
         @include respond-to('tablet') {
             transform: translate(rem(60), 0);
             margin-inline: auto;
@@ -56,55 +62,63 @@ $_navbar-back-control-background: primitive.$very-light-grey;
         }
 
         @include respond-to('desktop') {
-            position: static;
-            left: auto;
             transform: none;
             margin-inline: 0;
         }
     }
 
     &__list {
-        display: flex;
-        column-gap: spacing(16);
+        display: none;
         flex-direction: column;
         justify-content: center;
-        align-items: left;
-        padding-top: spacing(1);
-
-        & > :first-child {
-            border-top: rem(2) solid $color-border-high-emphasis;
-
-            @include respond-to('desktop') {
-                border: none;
-            }
-        }
 
         @include respond-to('desktop') {
+            display: flex;
+            column-gap: spacing(16);
             flex-direction: row;
             align-items: center;
+            padding-top: spacing(1);
         }
     }
 
     &__item {
-        border-bottom: rem(2) solid $color-border-high-emphasis;
-        padding: spacing(5, 0);
+        border-bottom: rem(1) solid rgba($primitive-slate-blue, 0.1);
+        padding-block: spacing(1);
+
+        &:last-child {
+            border-bottom: none;
+        }
 
         @include respond-to('desktop') {
-            border: none;
-            padding: 0;
+            border-bottom: none;
+            padding-block: 0;
         }
     }
 
     &__link {
+        display: block;
+        transition:
+            color 0.2s ease,
+            background-color 0.2s ease;
+        border-radius: rem(10);
+        padding: spacing(3, 3.5);
         color: $color-text-high-emphasis;
 
+        &:hover,
+        &:focus-visible {
+            background-color: rgba($primitive-slate-blue, 0.1);
+            color: $primitive-slate-blue;
+        }
+
         @include respond-to('desktop') {
-            transition: color 0.2s ease;
+            display: inline;
+            border-radius: 0;
+            padding: 0;
             color: $color-text-low-emphasis;
 
             &:hover,
-            &:focus-visible,
-            &--active {
+            &:focus-visible {
+                background-color: transparent;
                 color: $color-text-high-emphasis;
             }
         }
@@ -121,90 +135,96 @@ $_navbar-back-control-background: primitive.$very-light-grey;
         }
 
         .button {
-            margin: 0;
             @include fluid(padding-top, 9, 18, 18);
             @include fluid(padding-bottom, 9, 16, 16);
             @include fluid(padding-inline, 9, 32, 32);
         }
     }
-}
 
-.navbar-drawer {
-    display: flex;
-    position: absolute;
-    top: 0;
-    left: 0;
-    flex-direction: column;
-    justify-content: start;
-    transform: translateX(100%);
-    visibility: hidden;
-    background-color: $color-surface-default;
-    padding: spacing(4);
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-
-    @include respond-to('tablet') {
-        transform: translateX(-100%);
-    }
-
-    &--active {
-        transform: translateX(0);
-        visibility: visible;
-        pointer-events: auto;
-    }
-
-    &--resizing {
-        transition: none;
-    }
-
-    &__close-button {
+    // Navigation Drawer
+    &__drawer {
         display: flex;
+        position: absolute;
+        top: 100%;
+        right: 0;
         flex-direction: column;
-        margin: spacing(5.75, 0);
-        border-radius: spacing(2);
-        background-color: $_navbar-back-control-background;
-        width: min-content;
+        transform: translateX(calc(100% + #{rem(24)}));
+        visibility: hidden;
+        opacity: 0;
+        backdrop-filter: blur(rem(20));
+        will-change: transform, opacity;
+        margin-top: spacing(3);
+        box-shadow: $navbar-shadow;
+        border: rem(1) solid rgba($primitive-white, 0.75);
+        border-radius: rem(16);
+        background-image: radial-gradient(
+            rgba($primitive-white, $alpha: 0.8),
+            rgba($primitive-white, $alpha: 0.95)
+        );
+        padding: spacing(2.5);
+        width: rem(200);
         height: fit-content;
+        pointer-events: none;
 
-        &:focus-visible {
-            outline: rem(2) solid currentColor;
-            outline-offset: spacing(1);
-        }
-    }
-
-    &__icon {
-        transform: rotate(0deg);
-        transform-origin: center;
-        width: rem(40);
-        height: rem(40);
+        @include fluid('margin-left', 0, 52, 0);
 
         @include respond-to('tablet') {
-            transform: rotate(180deg);
+            right: auto;
+            left: 0;
+            transform: translateX(calc(-100% - #{rem(64)}));
         }
 
-        &--rotated {
-            transform: rotate(180deg);
+        &--active {
+            transform: translateX(0);
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+        }
 
-            @include respond-to('tablet') {
-                transform: rotate(0deg);
+        &--resizing {
+            transition: none;
+        }
+
+        .navbar__list {
+            display: flex;
+        }
+
+        .navbar__actions {
+            display: flex;
+            row-gap: spacing(2);
+            flex-direction: column;
+            align-items: stretch;
+            margin-top: spacing(2);
+            border-top: rem(1) solid rgba($primitive-slate-blue, 0.12);
+            padding-top: spacing(2.5);
+            min-width: 0;
+
+            .button {
+                padding: spacing(2.5, 4);
+                width: 100%;
+                font-size: $size-sm;
+
+                &--ghost {
+                    border-color: rgba($primitive-slate-blue, 0.2);
+                }
             }
         }
     }
 }
 
+// Drawer transition states
 html.drawer-ready {
-    .navbar-drawer {
+    .navbar__drawer {
         transition:
-            transform 200ms ease,
-            visibility 0s linear 200ms;
+            transform 250ms cubic-bezier(0.4, 0, 0.2, 1),
+            opacity 200ms ease,
+            visibility 0s linear 250ms;
 
         &--active {
-            transition-delay: 0s;
-        }
-
-        &__icon {
-            transition: transform 250ms ease;
+            transition:
+                transform 250ms cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 200ms ease,
+                visibility 0s linear 0s;
         }
     }
 }

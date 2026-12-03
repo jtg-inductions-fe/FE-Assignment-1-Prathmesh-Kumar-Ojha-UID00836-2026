@@ -29,10 +29,17 @@ $shadow-button-primary:
     display: flex;
     position: relative;
     flex-direction: column;
+    justify-content: space-between;
     align-items: center;
-    margin-top: spacing(26.5);
+    margin-top: spacing(23.5);
 
     @include fluid(padding-inline, 16, 126, 116);
+
+    @include ambient-glow(
+        $color: $color-accent-orange,
+        $top: spacing(-50),
+        $left: spacing(-12.5)
+    );
 
     @include respond-to('desktop') {
         flex-direction: row-reverse;
@@ -43,9 +50,8 @@ $shadow-button-primary:
         position: relative;
         justify-content: center;
         align-items: center;
-        margin-inline: auto;
         width: 100%;
-        max-width: 775px;
+        max-width: rem(775);
 
         @include fluid(gap, 16, 31, 32);
         @include fluid(top, 0, 64, 52);
@@ -275,7 +281,7 @@ $shadow-button-primary:
 
         @include respond-to('tablet') {
             max-width: rem(475);
-            font-size: 19px;
+            font-size: rem(19);
         }
 
         @include respond-to('desktop') {
@@ -320,7 +326,6 @@ $shadow-button-primary:
                 box-shadow: $shadow-button-primary;
                 padding-top: spacing(6.75);
                 padding-bottom: spacing(5.75);
-                color: $color-border-subtle;
 
                 @include respond-to('tablet') {
                     margin-top: spacing(0.5);
@@ -333,12 +338,16 @@ $shadow-button-primary:
                 z-index: $z-up;
                 margin-top: spacing(6);
                 border: rem(2) solid $color-border-subtle;
-                background: $color-surface-default;
                 padding: spacing(6, 0);
 
                 @include respond-to('tablet') {
                     margin: 0;
                     padding: spacing(4.5, 8);
+                }
+
+                &:active,
+                &:focus-visible {
+                    border-color: $color-text-high-emphasis;
                 }
             }
 

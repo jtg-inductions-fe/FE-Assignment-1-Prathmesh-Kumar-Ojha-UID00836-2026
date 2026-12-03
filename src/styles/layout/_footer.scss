@@ -8,8 +8,6 @@
     margin-top: spacing(27);
     padding-inline: spacing(8, 2);
     padding-bottom: rem(16);
-    width: 100%;
-    max-width: $container-max;
 
     @include respond-to('tablet') {
         row-gap: spacing(16);
@@ -121,6 +119,13 @@
             height: rem(32);
             color: $color-surface-default;
             font-size: rem(20);
+
+            &:hover,
+            &:focus-visible {
+                border: rem(2) solid;
+                background-color: $color-surface-default;
+                color: $color-primary-btn;
+            }
         }
     }
 
@@ -180,7 +185,6 @@
         position: absolute;
         justify-content: flex-end;
         align-items: center;
-        cursor: pointer;
         inset: 0;
         border: 0;
         background: none;
@@ -226,14 +230,15 @@
         @include respond-to('tablet') {
             font-size: rem(18);
         }
-
-        & > a {
-            color: $color-text-muted;
-        }
     }
 
     &__link {
         color: $color-text-muted;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline rem(2);
+        }
     }
 
     &__address {

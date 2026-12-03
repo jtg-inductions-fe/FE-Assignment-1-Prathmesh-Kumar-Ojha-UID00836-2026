@@ -1,0 +1,441 @@
+@use '../abstracts' as *;
+
+%flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.deals {
+    display: flex;
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    row-gap: spacing(4.5);
+    flex-direction: column;
+    justify-content: flex-end;
+    z-index: 100;
+    margin-inline: auto;
+    border: none;
+    border-radius: rem(24) rem(24) 0 0;
+    padding: spacing(6);
+    width: rem(360);
+    height: fit-content;
+    max-height: rem(553);
+    overflow: clip;
+    overscroll-behavior: contain;
+
+    @include respond-to('desktop') {
+        top: 0;
+        margin-block: auto;
+        border-radius: rem(24);
+    }
+
+    &:not([open]) {
+        display: none;
+    }
+
+    &::backdrop {
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    &__close-form {
+        position: absolute;
+        top: spacing(5);
+        right: spacing(4.5);
+    }
+
+    &__close {
+        border: none;
+        background: none;
+        width: rem(16);
+        height: rem(16);
+        font-size: rem(16);
+        line-height: 1;
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+
+    &__header {
+        @extend %flex-center;
+        row-gap: spacing(2.5);
+        flex-direction: column;
+
+        &-top {
+            @extend %flex-center;
+            column-gap: spacing(1.25);
+        }
+
+        &-icon {
+            display: flex;
+
+            img {
+                width: rem(15);
+                height: rem(15);
+            }
+        }
+
+        &-title {
+            color: $color-accent-pink;
+            font-weight: 600;
+            font-size: rem(12);
+            letter-spacing: 10%;
+        }
+    }
+
+    &__heading {
+        font-weight: 700;
+        font-size: rem(20);
+    }
+
+    &__desc {
+        margin-top: spacing(0.5);
+        font-size: rem(12);
+    }
+
+    &__wheel {
+        display: flex;
+        position: relative;
+        flex-direction: column;
+        align-items: center;
+
+        &-pointer {
+            position: relative;
+            top: spacing(1);
+            z-index: 2;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            background-color: $primitive-dark-gray;
+            aspect-ratio: 16.22 / 12.98;
+            width: rem(16);
+        }
+
+        &-container {
+            @extend %flex-center;
+            position: relative;
+        }
+
+        &-spinner {
+            display: grid;
+            position: relative;
+            bottom: 0;
+            grid-template-rows: repeat(2, 1fr);
+            grid-template-columns: repeat(2, 1fr);
+            align-items: center;
+            justify-items: center;
+            border-radius: 50%;
+            padding: spacing(0.5);
+            width: rem(228);
+            height: rem(228);
+
+            &--loaded {
+                box-shadow: 0 0 3.125rem 0.4375rem rgba(0, 0, 0, 0.25);
+            }
+
+            &--loading {
+                display: none;
+                position: absolute;
+                bottom: 0;
+                justify-content: center;
+                align-items: center;
+                z-index: 1;
+                box-shadow: none;
+                background: $primitive-whisper;
+                font-weight: 600;
+                font-size: rem(14);
+            }
+        }
+
+        &--loading {
+            .deals__wheel-spinner--loading {
+                display: flex;
+            }
+
+            .deals__wheel-spinner--loaded {
+                visibility: hidden;
+            }
+        }
+
+        &-prize {
+            @extend %flex-center;
+            border: rem(2) solid white;
+            width: 100%;
+            height: 100%;
+            color: $color-surface-default;
+            font-weight: 700;
+            font-size: rem(11);
+            text-align: center;
+
+            $wheel-prizes: (
+                'red': (
+                    top-left,
+                    $primitive-radical-red,
+                    -45deg,
+                    null,
+                ),
+                'violet': (
+                    top-right,
+                    $primitive-blue-violet,
+                    45deg,
+                    null,
+                ),
+                'blue': (
+                    bottom-left,
+                    $primitive-iris-blue,
+                    -135deg,
+                    null,
+                ),
+                'yellow': (
+                    bottom-right,
+                    $primitive-moon-yellow,
+                    135deg,
+                    $primitive-black,
+                ),
+            );
+
+            span {
+                padding-top: spacing(3.5);
+                width: rem(92);
+                line-height: 1.3;
+            }
+
+            @each $name, $config in $wheel-prizes {
+                $corner: nth($config, 1);
+                $bg: nth($config, 2);
+                $angle: nth($config, 3);
+                $text-color: nth($config, 4);
+
+                &--#{$name} {
+                    border-#{$corner}-radius: rem(250);
+                    background: $bg;
+
+                    @if $text-color {
+                        color: $text-color;
+                    }
+
+                    span {
+                        transform: rotate($angle);
+                    }
+                }
+            }
+        }
+
+        &-center {
+            position: absolute;
+            border: none;
+            border-radius: 50%;
+            background: $primitive-radical-red;
+            padding: spacing(1);
+            width: rem(44);
+            height: rem(44);
+
+            &:disabled {
+                cursor: not-allowed;
+                background: $primitive-dark-gray;
+
+                .deals__wheel-center-text {
+                    color: $primitive-dark-gray;
+                }
+            }
+
+            &-text {
+                @extend %flex-center;
+                border-radius: 50%;
+                background: $color-surface-default;
+                padding: spacing(0.5);
+                width: 100%;
+                height: 100%;
+                color: $primitive-radical-red;
+                font-weight: 700;
+                font-size: rem(10);
+            }
+        }
+    }
+
+    &__win {
+        display: none;
+        row-gap: spacing(2);
+        flex-direction: column;
+
+        &--visible {
+            display: flex;
+        }
+
+        &-message {
+            font-weight: 700;
+            font-size: rem(12);
+            letter-spacing: 5%;
+            text-align: center;
+        }
+
+        &-prize {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border: rem(1) solid
+                rgba($color: $primitive-radical-red, $alpha: 0.2);
+            border-radius: rem(16);
+            background-image: linear-gradient(
+                90deg,
+                rgba($primitive-radical-red, 0.05),
+                rgba($primitive-blue-violet, 0.05)
+            );
+            padding: spacing(4);
+
+            &--expired {
+                border-color: rgba($primitive-black, 0.35);
+                background-image: none;
+                background-color: $primitive-white-smoke;
+
+                .deals__win-duration {
+                    color: rgba($primitive-black, 0.45);
+                }
+
+                .deals__win-code {
+                    border-color: rgba($primitive-black, 0.2);
+                    background-color: $color-surface-default;
+                }
+            }
+        }
+
+        &-text {
+            display: flex;
+            row-gap: spacing(1.5);
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        &-name {
+            font-weight: 700;
+            font-size: rem(13);
+            line-height: 1.25;
+            letter-spacing: 2%;
+        }
+
+        &-duration {
+            color: $primitive-blue-violet;
+            font-size: rem(12);
+        }
+
+        &-coupon {
+            display: flex;
+            column-gap: spacing(3.5);
+            flex-shrink: 0;
+            align-items: center;
+        }
+
+        &-code {
+            flex-shrink: 0;
+            border: rem(1) solid $primitive-black;
+            border-radius: rem(6);
+            padding: spacing(0.75, 2);
+            font-weight: 700;
+            font-size: rem(12);
+            font-family: 'Roboto Mono', monospace;
+            letter-spacing: 5%;
+            white-space: nowrap;
+        }
+
+        &-copy {
+            display: grid;
+            align-items: center;
+            justify-items: center;
+            margin: spacing(1.25) spacing(1.25) 0 0;
+            border: none;
+            background: none;
+            color: $primitive-radical-red;
+            font-size: rem(16);
+            line-height: 1;
+
+            &:disabled {
+                cursor: not-allowed;
+                color: rgba($primitive-black, 0.35);
+            }
+
+            .fa-clone {
+                transform: rotate(90deg);
+            }
+
+            .fa-check {
+                display: none;
+            }
+
+            &--copied {
+                color: $primitive-pigment-green;
+
+                .fa-clone {
+                    display: none;
+                }
+
+                .fa-check {
+                    display: block;
+                }
+            }
+        }
+    }
+
+    &__unlocked {
+        display: none;
+        row-gap: spacing(3);
+        flex-direction: column;
+        max-height: rem(290);
+        overflow-y: auto;
+
+        &:empty::after {
+            display: block;
+            padding-block: spacing(6);
+            content: 'No deals unlocked yet.';
+            color: $color-text-low-emphasis;
+            font-size: rem(13);
+            text-align: center;
+        }
+    }
+
+    &--spinning {
+        .deals__wheel-spinner--loaded {
+            cursor: not-allowed;
+        }
+    }
+
+    &--unlocked {
+        .deals__wheel,
+        .deals__win,
+        .deals__button-indicator {
+            display: none;
+        }
+
+        .deals__unlocked {
+            display: flex;
+        }
+    }
+
+    &__button {
+        @extend %flex-center;
+        column-gap: spacing(2);
+        border: rem(1) solid $color-border-subtle;
+        border-radius: rem(32);
+        background-color: $color-surface-default;
+        padding-block: spacing(3.5);
+        font-size: rem(14);
+
+        &-text {
+            font-weight: 700;
+            font-family: 'Figtree', sans-serif;
+        }
+
+        &-indicator {
+            @extend %flex-center;
+            border-radius: 50%;
+            background-color: $color-primary-btn;
+            width: rem(18);
+            height: rem(18);
+            color: $color-surface-default;
+        }
+    }
+}
+
+html:has(.deals[open]),
+body:has(.deals[open]) {
+    overflow: hidden;
+}

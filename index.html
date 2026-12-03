@@ -31,12 +31,19 @@
         <meta property="og:url" content="%VITE_SITE_URL%/" />
         <link rel="preconnect" href="https://rsms.me/" />
         <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+        />
         <link
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
             crossorigin="anonymous"
             referrerpolicy="no-referrer"
         />
+        <link rel="stylesheet" href="src/styles/main.scss" />
     </head>
 
     <body>
@@ -47,26 +54,11 @@
             </p>
         </noscript>
 
-        <header class="navbar-wrapper">
-            <!-- Navbar -->
-            <nav class="navbar" aria-label="Main navigation">
-                <!-- Hamburger -->
-                <button
-                    class="navbar__menu-toggle"
-                    id="nav-hamburger"
-                    aria-label="Open menu"
-                    aria-expanded="false"
-                    aria-controls="nav-drawer"
-                >
-                    <img
-                        src="/assets/menu.svg"
-                        alt="Hamburger menu icon"
-                        class="navbar__menu-icon"
-                    />
-                </button>
-
+        <header class="navbar container">
+            <!-- Main Navbar -->
+            <nav class="navbar__container" aria-label="Main navigation">
                 <!-- Logo -->
-                <a href="/" class="navbar__logo" aria-label="Travelog home">
+                <a href="#" class="navbar__logo" aria-label="Travelog home">
                     <img
                         src="/assets/logos/logo.svg"
                         alt="Travlog logo"
@@ -74,59 +66,68 @@
                     />
                 </a>
 
-                <!-- Navigation links -->
-                <ul class="navbar__list" id="nav-drawer" role="list">
-                    <li class="navbar__item">
-                        <a href="#" class="navbar__link">Home</a>
-                    </li>
-                    <li class="navbar__item">
-                        <a href="#" class="navbar__link">Discover</a>
-                    </li>
-                    <li class="navbar__item">
-                        <a href="#" class="navbar__link">Special Deals</a>
-                    </li>
-                    <li class="navbar__item">
-                        <a href="#" class="navbar__link">Contact</a>
-                    </li>
-                </ul>
+                <!-- Menu -->
+                <div class="navbar__menu">
+                    <!-- Hamburger -->
+                    <button
+                        class="navbar__menu-toggle"
+                        id="nav-hamburger"
+                        aria-label="Open menu"
+                        aria-expanded="false"
+                        aria-controls="nav-drawer"
+                    >
+                        <img
+                            src="/assets/menu.svg"
+                            alt=""
+                            class="navbar__menu-icon"
+                        />
+                    </button>
 
-                <!-- CTA buttons -->
+                    <!-- Navigation Links -->
+                    <ul class="navbar__list" id="nav-drawer" role="list">
+                        <li class="navbar__item">
+                            <a href="#" class="navbar__link">Home</a>
+                        </li>
+
+                        <li class="navbar__item">
+                            <a href="#partners" class="navbar__link"
+                                >Discover</a
+                            >
+                        </li>
+
+                        <li class="navbar__item">
+                            <a
+                                href="#special-deals"
+                                class="navbar__link navbar__link--deals"
+                            >
+                                Special Deals
+                            </a>
+                        </li>
+
+                        <li class="navbar__item">
+                            <a href="#contact" class="navbar__link">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- CTA Actions -->
                 <div class="navbar__actions">
                     <button class="button button--ghost">Log In</button>
                     <button class="button button--primary">Sign Up</button>
                 </div>
             </nav>
 
-            <!-- Navigation drawer -->
-            <div class="navbar-drawer" id="navbar-overlay">
-                <button
-                    type="button"
-                    class="navbar-drawer__close-button"
-                    id="back-button"
-                    aria-label="Close menu"
-                    aria-controls="nav-drawer"
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                        focusable="false"
-                        class="navbar-drawer__icon"
-                    >
-                        <path d="m15 18-6-6 6-6" />
-                    </svg>
-                </button>
-            </div>
+            <!-- Navigation Drawer -->
+            <div class="navbar__drawer"></div>
         </header>
 
-        <main class="container">
+        <main>
             <!-- Hero -->
-            <section class="hero" aria-labelledby="hero-title">
+            <section
+                id="hero"
+                class="hero container"
+                aria-labelledby="hero-title"
+            >
                 <div class="hero__gallery">
                     <div
                         class="hero__gallery-column hero__gallery-column--left"
@@ -224,21 +225,21 @@
 
                     <p class="hero__subtitle">
                         We always make our customer happy by
-                        <span class="hero__subtitle-line">providing</span> as
-                        many choices as possible
+                        <span class="hero__subtitle-line">providing</span>
+                        as many choices as possible
                     </p>
 
                     <div class="hero__actions">
-                        <button class="button button--primary" href="#">
+                        <button class="button button--primary">
                             Get Started
                         </button>
-                        <button class="button button--ghost" href="#">
+                        <button class="button button--ghost">
                             <img
                                 class="button__icon"
                                 src="/assets/images/illustrations/play.svg"
                                 alt="Play icon"
                             />
-                            <p class="button__text">Watch Demo</p>
+                            <span class="button__text">Watch Demo</span>
                         </button>
                     </div>
                 </div>
@@ -252,7 +253,7 @@
                 </div>
             </section>
 
-            <section class="partners">
+            <section id="partners" class="partners container">
                 <div class="partners__section">
                     <img
                         class="partners__logo"
@@ -284,7 +285,7 @@
                 </div>
             </section>
 
-            <section class="travel">
+            <section class="travel container">
                 <div class="travel__bg">
                     <img
                         class="travel__bg-image"
@@ -309,27 +310,27 @@
                     <ul class="travel__point-stat">
                         <li class="travel__point-stat-item">
                             <h4 class="travel__point-stat-heading">500+</h4>
-                            <div class="travel__point-stat-body">
+                            <span class="travel__point-stat-body">
                                 Holiday Package
-                            </div>
+                            </span>
                         </li>
                         <li class="travel__point-stat-item">
                             <h4 class="travel__point-stat-heading">100</h4>
-                            <div class="travel__point-stat-body">
+                            <span class="travel__point-stat-body">
                                 Luxury Hotel
-                            </div>
+                            </span>
                         </li>
                         <li class="travel__point-stat-item">
                             <h4 class="travel__point-stat-heading">7</h4>
-                            <div class="travel__point-stat-body">
+                            <span class="travel__point-stat-body">
                                 Premium Airlines
-                            </div>
+                            </span>
                         </li>
                         <li class="travel__point-stat-item">
                             <h4 class="travel__point-stat-heading">2k+</h4>
-                            <div class="travel__point-stat-body">
+                            <span class="travel__point-stat-body">
                                 Happy Customer
-                            </div>
+                            </span>
                         </li>
                         <li
                             class="travel__point-stat-decorator"
@@ -343,51 +344,53 @@
             </section>
 
             <section class="testimonial">
-                <div class="testimonial__head">
-                    <div
-                        class="testimonial__head-content testimonial__head-title"
-                    >
-                        Testimonials
+                <div class="testimonial__container container">
+                    <div class="testimonial__head">
+                        <div
+                            class="testimonial__head-content testimonial__head-title"
+                        >
+                            Testimonials
+                        </div>
+                        <h3
+                            class="testimonial__head-content testimonial__head-subtitle"
+                        >
+                            Trust our clients
+                        </h3>
                     </div>
-                    <h3
-                        class="testimonial__head-content testimonial__head-subtitle"
-                    >
-                        Trust our clients
-                    </h3>
+                    <div class="testimonial__pointers">
+                        <button
+                            type="button"
+                            class="testimonial__pointers-control testimonial__pointers--left"
+                            aria-label="Previous testimonial"
+                        >
+                            <i
+                                class="fa-solid fa-long-arrow-left"
+                                aria-hidden="true"
+                            ></i>
+                        </button>
+                        <button
+                            type="button"
+                            class="testimonial__pointers-control testimonial__pointers--right"
+                            aria-label="Next testimonial"
+                        >
+                            <i
+                                class="fa-solid fa-long-arrow-right"
+                                aria-hidden="true"
+                            ></i>
+                        </button>
+                    </div>
+                    <div class="testimonial__slider swiper">
+                        <div
+                            class="swiper-wrapper"
+                            id="testimonial-slider-wrapper"
+                        ></div>
+                    </div>
+                    <div class="testimonial__indicator"></div>
                 </div>
-                <div class="testimonial__pointers">
-                    <button
-                        type="button"
-                        class="testimonial__pointers-control testimonial__pointers--left"
-                        aria-label="Previous testimonial"
-                    >
-                        <i
-                            class="fa-solid fa-long-arrow-left"
-                            aria-hidden="true"
-                        ></i>
-                    </button>
-                    <button
-                        type="button"
-                        class="testimonial__pointers-control testimonial__pointers--right"
-                        aria-label="Next testimonial"
-                    >
-                        <i
-                            class="fa-solid fa-long-arrow-right"
-                            aria-hidden="true"
-                        ></i>
-                    </button>
-                </div>
-                <div class="testimonial__slider swiper">
-                    <div
-                        class="swiper-wrapper"
-                        id="testimonial-slider-wrapper"
-                    ></div>
-                </div>
-                <div class="testimonial__indicator"></div>
             </section>
         </main>
 
-        <footer class="footer">
+        <footer class="footer container">
             <div class="footer__main">
                 <div class="footer__info">
                     <div class="footer__brand">
@@ -446,7 +449,7 @@
                             aria-expanded="false"
                         >
                             <img
-                                src="public/assets/images/footer/arrow-down.svg"
+                                src="/assets/images/footer/arrow-down.svg"
                                 alt="Open company"
                                 aria-hidden="true"
                             />
@@ -466,7 +469,7 @@
                 </div>
 
                 <div class="footer__column">
-                    <div class="footer__column-container">
+                    <div id="contact" class="footer__column-container">
                         <h6 class="footer__heading">Contact</h6>
                         <button
                             class="footer__reveal"
@@ -474,7 +477,7 @@
                             aria-expanded="false"
                         >
                             <img
-                                src="public/assets/images/footer/arrow-down.svg"
+                                src="/assets/images/footer/arrow-down.svg"
                                 alt="Open contact"
                                 aria-hidden="true"
                             />
@@ -504,7 +507,7 @@
                             aria-label="Toggle meet us info"
                         >
                             <img
-                                src="public/assets/images/footer/arrow-down.svg"
+                                src="/assets/images/footer/arrow-down.svg"
                                 alt="Open meet"
                                 aria-hidden="true"
                             />
@@ -512,10 +515,15 @@
                     </div>
                     <ul class="footer__list" role="list" aria-expanded="false">
                         <li class="footer__item">
-                            <a href="tel:+0092123456789"> +00 92 1234 56789 </a>
+                            <a class="footer__link" href="tel:+0092123456789">
+                                +00 92 1234 56789
+                            </a>
                         </li>
                         <li class="footer__item">
-                            <a href="mailto:info@travlog.com">
+                            <a
+                                class="footer__link"
+                                href="mailto:info@travlog.com"
+                            >
                                 info@travlog.com
                             </a>
                         </li>
@@ -531,6 +539,95 @@
                 </div>
             </div>
         </footer>
+
+        <dialog
+            id="special-deals"
+            class="deals"
+            aria-labelledby="deals-heading"
+        >
+            <form class="deals__close-form" method="dialog">
+                <button
+                    type="submit"
+                    class="deals__close"
+                    aria-label="Close deals"
+                >
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </form>
+            <div class="deals__header">
+                <div class="deals__header-top">
+                    <div class="deals__header-icon">
+                        <img src="/assets/icons/gift.svg" alt="Gift icon" />
+                    </div>
+                    <div class="deals__header-title">SPECIAL DEALS</div>
+                </div>
+                <div id="deals-heading" class="deals__heading">Spin & Win!</div>
+                <div class="deals__desc">
+                    Tap the center of the wheel to spin
+                </div>
+            </div>
+            <div class="deals__wheel">
+                <div class="deals__wheel-pointer"></div>
+                <div class="deals__wheel-container">
+                    <div
+                        class="deals__wheel-spinner deals__wheel-spinner--loaded"
+                    >
+                        <div class="deals__wheel-prize deals__wheel-prize--red">
+                            <span> 20% off Flights </span>
+                        </div>
+                        <div
+                            class="deals__wheel-prize deals__wheel-prize--violet"
+                        >
+                            <span> Free Hotel Nights</span>
+                        </div>
+                        <div
+                            class="deals__wheel-prize deals__wheel-prize--blue"
+                        >
+                            <span> 10% off Packages </span>
+                        </div>
+                        <div
+                            class="deals__wheel-prize deals__wheel-prize--yellow"
+                        >
+                            <span> VIP Lounge Access </span>
+                        </div>
+                    </div>
+                    <button type="button" class="deals__wheel-center">
+                        <span class="deals__wheel-center-text">Spin</span>
+                    </button>
+                </div>
+                <div class="deals__wheel-spinner deals__wheel-spinner--loading">
+                    Loading...
+                </div>
+            </div>
+            <div class="deals__win" aria-live="polite">
+                <span class="deals__win-message"> You win! </span>
+                <div class="deals__win-prize">
+                    <div class="deals__win-text">
+                        <span class="deals__win-name">20% Off Flights</span>
+                        <span class="deals__win-duration">Expires in 7d</span>
+                    </div>
+                    <div class="deals__win-coupon">
+                        <span class="deals__win-code">FLY20-ABCD</span>
+                        <button
+                            type="button"
+                            class="deals__win-copy"
+                            aria-label="Copy promo code"
+                        >
+                            <i
+                                class="fa-regular fa-clone"
+                                aria-hidden="true"
+                            ></i>
+                            <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="deals__unlocked"></div>
+            <button type="button" class="deals__button">
+                <div class="deals__button-text">View All Unlocked Deals</div>
+                <div class="deals__button-indicator">3</div>
+            </button>
+        </dialog>
 
         <script type="module" src="./src/script/index.js"></script>
     </body>

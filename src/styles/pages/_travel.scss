@@ -8,7 +8,6 @@
     flex-direction: column;
     justify-content: space-between;
     padding-block: spacing(32, 28);
-    width: 100%;
 
     @include fluid(row-gap, 40, 88, 48);
 
@@ -19,7 +18,7 @@
     @include respond-to('desktop') {
         flex-direction: row;
         padding-inline: spacing(0, 23.5);
-        padding-block: spacing(34, 32.5);
+        padding-block: spacing(34, 32);
     }
 
     @include ambient-glow($color: $color-accent-yellow, $right: spacing(-50)) {
@@ -93,7 +92,7 @@
             color: $color-text-primary;
 
             @include respond-to('desktop') {
-                max-width: 500px;
+                max-width: rem(500);
             }
         }
 
@@ -103,7 +102,7 @@
             font-family: $family-inter;
 
             @include respond-to('desktop') {
-                max-width: 500px;
+                max-width: rem(500);
             }
 
             @include fluid('padding-inline', 0, 48, 0);
@@ -126,7 +125,7 @@
             }
 
             @include respond-to('desktop') {
-                max-width: 455px;
+                max-width: rem(455);
                 text-align: center;
             }
 
@@ -156,10 +155,10 @@
             &-decorator {
                 display: none;
                 position: absolute;
-                top: -43px;
-                right: -59px;
+                top: spacing(-11);
+                right: spacing(-15);
                 place-items: center;
-                border-radius: 64px;
+                border-radius: rem(64);
                 background: $color-accent-yellow;
                 width: rem(112);
                 height: rem(112);

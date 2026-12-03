@@ -19,6 +19,11 @@ img {
 }
 
 button,
+a {
+    cursor: pointer;
+}
+
+button,
 a,
 i {
     -webkit-tap-highlight-color: transparent;
