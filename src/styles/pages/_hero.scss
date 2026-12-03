@@ -29,10 +29,17 @@ $shadow-button-primary:
     display: flex;
     position: relative;
     flex-direction: column;
+    justify-content: space-between;
     align-items: center;
     margin-top: spacing(23.5);
 
     @include fluid(padding-inline, 16, 126, 116);
+
+    @include ambient-glow(
+        $color: $color-accent-orange,
+        $top: spacing(-50),
+        $left: spacing(-12.5)
+    );
 
     @include respond-to('desktop') {
         flex-direction: row-reverse;
@@ -43,7 +50,6 @@ $shadow-button-primary:
         position: relative;
         justify-content: center;
         align-items: center;
-        margin-inline: auto;
         width: 100%;
         max-width: rem(775);
 

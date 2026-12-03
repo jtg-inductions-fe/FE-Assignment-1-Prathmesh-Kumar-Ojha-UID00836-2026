@@ -54,7 +54,7 @@
             </p>
         </noscript>
 
-        <header class="navbar">
+        <header class="navbar container">
             <!-- Main Navbar -->
             <nav class="navbar__container" aria-label="Main navigation">
                 <!-- Logo -->
@@ -121,9 +121,13 @@
             <div class="navbar__drawer"></div>
         </header>
 
-        <main class="container">
+        <main>
             <!-- Hero -->
-            <section id="hero" class="hero" aria-labelledby="hero-title">
+            <section
+                id="hero"
+                class="hero container"
+                aria-labelledby="hero-title"
+            >
                 <div class="hero__gallery">
                     <div
                         class="hero__gallery-column hero__gallery-column--left"
@@ -221,8 +225,8 @@
 
                     <p class="hero__subtitle">
                         We always make our customer happy by
-                        <span class="hero__subtitle-line">providing</span> as
-                        many choices as possible
+                        <span class="hero__subtitle-line">providing</span>
+                        as many choices as possible
                     </p>
 
                     <div class="hero__actions">
@@ -249,7 +253,7 @@
                 </div>
             </section>
 
-            <section id="partners" class="partners">
+            <section id="partners" class="partners container">
                 <div class="partners__section">
                     <img
                         class="partners__logo"
@@ -281,7 +285,7 @@
                 </div>
             </section>
 
-            <section class="travel">
+            <section class="travel container">
                 <div class="travel__bg">
                     <img
                         class="travel__bg-image"
@@ -340,51 +344,53 @@
             </section>
 
             <section class="testimonial">
-                <div class="testimonial__head">
-                    <div
-                        class="testimonial__head-content testimonial__head-title"
-                    >
-                        Testimonials
+                <div class="testimonial__container container">
+                    <div class="testimonial__head">
+                        <div
+                            class="testimonial__head-content testimonial__head-title"
+                        >
+                            Testimonials
+                        </div>
+                        <h3
+                            class="testimonial__head-content testimonial__head-subtitle"
+                        >
+                            Trust our clients
+                        </h3>
                     </div>
-                    <h3
-                        class="testimonial__head-content testimonial__head-subtitle"
-                    >
-                        Trust our clients
-                    </h3>
+                    <div class="testimonial__pointers">
+                        <button
+                            type="button"
+                            class="testimonial__pointers-control testimonial__pointers--left"
+                            aria-label="Previous testimonial"
+                        >
+                            <i
+                                class="fa-solid fa-long-arrow-left"
+                                aria-hidden="true"
+                            ></i>
+                        </button>
+                        <button
+                            type="button"
+                            class="testimonial__pointers-control testimonial__pointers--right"
+                            aria-label="Next testimonial"
+                        >
+                            <i
+                                class="fa-solid fa-long-arrow-right"
+                                aria-hidden="true"
+                            ></i>
+                        </button>
+                    </div>
+                    <div class="testimonial__slider swiper">
+                        <div
+                            class="swiper-wrapper"
+                            id="testimonial-slider-wrapper"
+                        ></div>
+                    </div>
+                    <div class="testimonial__indicator"></div>
                 </div>
-                <div class="testimonial__pointers">
-                    <button
-                        type="button"
-                        class="testimonial__pointers-control testimonial__pointers--left"
-                        aria-label="Previous testimonial"
-                    >
-                        <i
-                            class="fa-solid fa-long-arrow-left"
-                            aria-hidden="true"
-                        ></i>
-                    </button>
-                    <button
-                        type="button"
-                        class="testimonial__pointers-control testimonial__pointers--right"
-                        aria-label="Next testimonial"
-                    >
-                        <i
-                            class="fa-solid fa-long-arrow-right"
-                            aria-hidden="true"
-                        ></i>
-                    </button>
-                </div>
-                <div class="testimonial__slider swiper">
-                    <div
-                        class="swiper-wrapper"
-                        id="testimonial-slider-wrapper"
-                    ></div>
-                </div>
-                <div class="testimonial__indicator"></div>
             </section>
         </main>
 
-        <footer class="footer">
+        <footer class="footer container">
             <div class="footer__main">
                 <div class="footer__info">
                     <div class="footer__brand">
